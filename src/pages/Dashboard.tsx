@@ -65,10 +65,10 @@ function HeroStats({ stats }: { stats: Stats }) {
   const pending = useCountUp(stats.openIssues, 1000, 500);
 
   const heroStats = [
-    { value: activeClients, label: 'Active Clients', icon: Building2, trend: '+3 this month', trendColor: 'text-status-green' },
-    { value: inProgress, label: 'In-Progress Manuals', icon: FileText, trend: '+2 this week', trendColor: 'text-status-green' },
-    { value: completed, label: 'Completed Manuals', icon: CheckCircle, trend: '67% completion', trendColor: 'text-dna-silver' },
-    { value: pending, label: 'Open Issues', icon: GitPullRequest, trend: 'Awaiting resolution', trendColor: 'text-status-amber' },
+    { value: activeClients, label: 'Active Clients', icon: Building2 },
+    { value: inProgress, label: 'In-Progress Manuals', icon: FileText },
+    { value: completed, label: 'Completed Manuals', icon: CheckCircle },
+    { value: pending, label: 'Open Issues', icon: GitPullRequest },
   ];
 
   return (
@@ -86,7 +86,6 @@ function HeroStats({ stats }: { stats: Stats }) {
             <Icon size={20} className="absolute top-0 right-0 text-dna-silver" />
             <div className="text-[32px] font-bold text-white leading-tight">{stat.value}</div>
             <div className="text-xs text-dna-silver mt-1">{stat.label}</div>
-            <div className={`text-[11px] font-medium mt-1 ${stat.trendColor}`}>{stat.trend}</div>
           </motion.div>
         );
       })}
@@ -120,7 +119,7 @@ function HeroBar({ stats }: { stats: Stats }) {
       <div className="flex items-start justify-between">
         <div>
           <h2 className="text-2xl font-semibold text-white tracking-tight">
-            {greeting}, John
+            {greeting}
           </h2>
           <p className="text-sm text-dna-silver mt-1">
             Here&apos;s what&apos;s happening across your client manuals today.
@@ -157,70 +156,7 @@ function HeroBar({ stats }: { stats: Stats }) {
 }
 
 /* ──────────── Activity Feed ──────────── */
-function ActivityFeed({ modules, clients }: { modules: Module[]; clients: Client[] }) {
-  // Build activity items from real data
-  const activityItems: { color: string; text: string; detail: string; time: string }[] = [];
-
-  if (modules.length > 0) {
-    const mod = modules[0];
-    activityItems.push({
-      color: 'bg-status-green',
-      text: `Module "${mod.name}" active`,
-      detail: mod.category,
-      time: 'Recently',
-    });
-  }
-
-  if (clients.length > 0) {
-    const client = clients[0];
-    activityItems.push({
-      color: 'bg-status-blue',
-      text: `Client "${client.name}" added`,
-      detail: client.industry ?? '',
-      time: 'Recently',
-    });
-  }
-
-  if (modules.length > 1) {
-    const mod = modules[1];
-    activityItems.push({
-      color: 'bg-status-amber',
-      text: `Transactions configured for ${mod.name}`,
-      detail: '',
-      time: 'Recently',
-    });
-  }
-
-  if (clients.length > 1) {
-    const client = clients[1];
-    activityItems.push({
-      color: 'bg-dna-silver',
-      text: `Role definitions updated for ${client.name}`,
-      detail: '',
-      time: 'Recently',
-    });
-  }
-
-  if (modules.length > 2) {
-    const mod = modules[2];
-    activityItems.push({
-      color: 'bg-status-green',
-      text: `Roadmap generated for ${mod.name}`,
-      detail: '',
-      time: 'Recently',
-    });
-  }
-
-  if (clients.length > 2) {
-    const client = clients[2];
-    activityItems.push({
-      color: 'bg-status-amber',
-      text: `Manual in progress for ${client.name}`,
-      detail: '',
-      time: 'Recently',
-    });
-  }
-
+function ActivityFeed() {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -233,24 +169,7 @@ function ActivityFeed({ modules, clients }: { modules: Module[]; clients: Client
         <button className="text-sm font-medium text-dna-pomegranate hover:underline">View All</button>
       </div>
       <div className="flex flex-col">
-        {activityItems.length === 0 ? (
-          <div className="py-10 text-center text-sm text-dna-silver">No activity yet.</div>
-        ) : activityItems.map((item, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 + i * 0.08, duration: 0.4, ease }}
-            className="flex items-center gap-3 py-3.5 border-b border-dna-mercury last:border-b-0 cursor-pointer hover:bg-dna-pampas transition-colors duration-150 px-2 -mx-2 rounded"
-          >
-            <span className={`w-2 h-2 rounded-full shrink-0 ${item.color}`} />
-            <div className="flex-1 min-w-0">
-              <span className="text-sm text-dna-black">{item.text}</span>
-              {item.detail && <span className="text-sm text-dna-tundora ml-1">— {item.detail}</span>}
-            </div>
-            <span className="text-xs text-dna-silver shrink-0">{item.time}</span>
-          </motion.div>
-        ))}
+        <div className="py-10 text-center text-sm text-dna-silver">No activity yet.</div>
       </div>
     </motion.div>
   );
@@ -380,13 +299,11 @@ function PlatformOverview({ stats }: { stats: Stats }) {
   const modules = useCountUp(stats.totalModules, 1000, 600);
   const transactions = useCountUp(stats.totalTransactions, 1000, 700);
   const useCases = useCountUp(stats.totalUseCases, 1000, 800);
-  const consultants = useCountUp(5, 1000, 900);
 
   const rows = [
     { label: 'Total Modules', value: modules },
     { label: 'Total Transactions', value: transactions },
     { label: 'Total Use Cases', value: useCases },
-    { label: 'Active Consultants', value: consultants },
   ];
 
   return (
@@ -565,7 +482,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-5 gap-6 mt-8">
         {/* Left Column (3/5 = 60%) */}
         <div className="col-span-3">
-          <ActivityFeed modules={recentModules} clients={recentClients} />
+          <ActivityFeed />
           <ManualProgress clients={recentClients} />
         </div>
 

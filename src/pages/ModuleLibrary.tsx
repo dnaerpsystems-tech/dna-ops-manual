@@ -1,6 +1,6 @@
 // ============================================
 // Module Library Page
-// Browse all DNA ERP modules with transaction counts
+// Browse DNA ERP modules from live Supabase data
 // Fetches live data from Supabase via dataService
 // ============================================
 
@@ -47,6 +47,7 @@ function SkeletonCard() {
 // ─── Module Card ───
 function ModuleCard({ module, onClick }: { module: Module; onClick: () => void }) {
   const badgeClass = categoryStyles[module.category] ?? defaultCategoryStyle;
+  const transactionCount = (module as Module & { transaction_count?: number }).transaction_count ?? 0;
 
   return (
     <button
@@ -88,7 +89,7 @@ function ModuleCard({ module, onClick }: { module: Module; onClick: () => void }
           {/* Bottom: Transaction count */}
           <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
             <span className="text-xs text-dna-tundora">
-              10 transactions
+              {transactionCount} transaction{transactionCount !== 1 ? 's' : ''}
             </span>
             <span className="text-xs font-medium text-dna-pomegranate opacity-0 group-hover:opacity-100 transition-opacity">
               View details &rarr;
@@ -145,7 +146,7 @@ export default function ModuleLibrary() {
       <div className="mb-6">
         <h1 className="text-3xl font-bold tracking-tight">Module Library</h1>
         <p className="mt-2 text-base text-dna-tundora">
-          Browse all DNA ERP modules with transaction counts.
+          Browse DNA ERP modules once real library data has been added.
         </p>
       </div>
 
@@ -215,7 +216,7 @@ export default function ModuleLibrary() {
               <Package className="h-10 w-10 text-dna-silver" />
               <p className="mt-3 text-sm font-medium text-dna-tundora">No modules found</p>
               <p className="text-xs text-dna-silver mt-1">
-                {search ? 'Try a different search term' : 'Modules will appear here once loaded'}
+                {search ? 'Try a different search term' : 'Modules will appear here once real library data is added'}
               </p>
             </div>
           ) : (

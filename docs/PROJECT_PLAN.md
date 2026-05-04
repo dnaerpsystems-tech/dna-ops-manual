@@ -3,7 +3,7 @@
 > **Document Type:** Living Project Plan
 > **Project:** DNA Client Operations Manual App
 > **Product:** DNA ERP by Solution ERP
-> **Version:** 2.0.4
+> **Version:** 2.0.5
 > **Last Updated:** 2026-05-04
 > **Status:** Stage 3 — Production Deployed, Vercel & GitHub Live
 > **Owner:** Solution ERP Development Team (Abdullah Khadim)
@@ -396,6 +396,7 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Date | Version | Author | Description |
 |------|---------|--------|-------------|
+| 2026-05-04 | 2.0.5 | Codex | **Remaining Dashboard and Module Library Dummy Data Removed** - Removed fake dashboard trend/activity labels, removed hardcoded Module Library transaction counts, cleared live Supabase module/transaction/use-case seed rows, and verified production build. |
 | 2026-05-04 | 2.0.4 | Codex | **Dummy Data Removed** - Removed hardcoded local sample/demo data from app pages, cleared live Supabase dummy client/workflow/project/demo-account rows, preserved ERP master library records, verified production build, and confirmed local dev server responds. |
 | 2026-05-04 | 2.0.3 | Codex | **Brand Guidelines Source Confirmed** - Set `https://same-jlt3a7nn4lo-latest.netlify.app/` as the authoritative source for all DNA branding, visual design, UI styling, typography, color, imagery, iconography, accessibility, and motion decisions. |
 | 2026-05-04 | 2.0.2 | Codex | **Local Development Baseline Established** - Cloned the GitHub project locally, installed dependencies, generated `package-lock.json`, verified production build, started Vite dev server at `http://127.0.0.1:5173/`, and recorded current lint backlog. |
@@ -525,9 +526,9 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Table | Purpose | Records |
 |-------|---------|---------|
-| `modules` | DNA ERP modules | 10 master-library records |
-| `transactions` | Module-level transactions | 20 master-library records |
-| `use_cases` | Transaction use cases with documentation | 20 master-library records |
+| `modules` | DNA ERP modules | 0 production records after dummy cleanup |
+| `transactions` | Module-level transactions | 0 production records after dummy cleanup |
+| `use_cases` | Transaction use cases with documentation | 0 production records after dummy cleanup |
 | `clients` | Client organizations | 0 production records after dummy cleanup |
 | `user_accounts` | Consultant user accounts | 0 production records after dummy cleanup; auto-created via trigger for real users |
 | `client_manuals` | Generated operation manuals | 0 production records after dummy cleanup |
