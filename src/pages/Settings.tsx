@@ -17,7 +17,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Module, UserAccount, ChangeLog, Client } from '@/types/database';
+import type { Module, UserAccount, ChangeLog } from '@/types/database';
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
 

@@ -44,17 +44,6 @@ const categoryStyles: Record<string, string> = {
 
 const defaultCategoryStyle = 'bg-gray-100 text-gray-600 border-gray-200';
 
-// ─── Skeleton Loader ───
-function SkeletonRow() {
-  return (
-    <tr className="animate-pulse">
-      <td className="px-4 py-3"><div className="h-4 w-20 rounded bg-gray-200" /></td>
-      <td className="px-4 py-3"><div className="h-4 w-40 rounded bg-gray-200" /></td>
-      <td className="px-4 py-3"><div className="h-5 w-24 rounded-full bg-gray-200" /></td>
-      <td className="px-4 py-3"><div className="h-5 w-28 rounded-full bg-gray-200" /></td>
-    </tr>
-  );
-}
 
 // ─── Main Page Component ───
 export default function TransactionDetail() {

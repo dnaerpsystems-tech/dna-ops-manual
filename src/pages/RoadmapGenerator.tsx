@@ -264,25 +264,6 @@ function nodeWidth(n: RoadmapNode): number {
   }
 }
 
-function nodeHeight(n: RoadmapNode): number {
-  switch (n.type) {
-    case "start":
-    case "end":
-      return 48;
-    case "module":
-      return 40;
-    case "transaction":
-      return 100;
-    case "approval":
-      return 80;
-    case "document":
-      return 48;
-    case "decision":
-      return 100;
-    default:
-      return 40;
-  }
-}
 
 function edgePoint(
   n: RoadmapNode,

@@ -397,11 +397,6 @@ export default function ProjectTracker() {
     setNewMilestone({ status: 'upcoming', priority: 'medium', item_type: 'milestone' });
   };
 
-  const handleStatusChange = async (itemId: string, newStatus: string) => {
-    try { await update(itemId, { status: newStatus }); } catch { /* fallback */ }
-    setPlanItems(prev => prev.map(i => i.id === itemId ? { ...i, status: newStatus } : i));
-  };
-
   // ─── Sub-Components ───
 
   // ─── Stats Bar ───
