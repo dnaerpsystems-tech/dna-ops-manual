@@ -120,93 +120,12 @@ const CANVAS_W = 2200;
 const CANVAS_H = 1400;
 
 /* ------------------------------------------------------------------ */
-/*  SAMPLE DATA                                                        */
+/*  EMPTY DATA                                                        */
 /* ------------------------------------------------------------------ */
 
-const nodesData: RoadmapNode[] = [
-  /* Row 1 – Start */
-  { id: "start", type: "start", x: 40, y: 280, label: "Start" },
+const nodesData: RoadmapNode[] = [];
 
-  /* Row 1 – Module: Financial Management */
-  { id: "mod-fin", type: "module", x: 220, y: 280, label: "Financial Management", moduleId: "fin", color: MODULE_COLORS.fin },
-
-  /* Row 2 – GL branch */
-  { id: "tx-gl001", type: "transaction", x: 520, y: 80, label: "Journal Voucher Entry", moduleId: "fin", color: MODULE_COLORS.fin, code: "GL-001", role: "Accountant", roleColor: ROLE_COLORS["Accountant"], useCaseCount: 4, approvalRequired: true, description: "Create and post journal vouchers for general ledger adjustments, accruals, and period-end entries." },
-  { id: "appr-l1-gl001", type: "approval", x: 820, y: 104, label: "L1", color: MODULE_COLORS.fin, approvalLevel: "L1" },
-  { id: "doc-gl001", type: "document", x: 960, y: 104, label: "Journal Voucher PDF", moduleId: "fin" },
-
-  { id: "tx-gl002", type: "transaction", x: 520, y: 280, label: "GL Posting", moduleId: "fin", color: MODULE_COLORS.fin, code: "GL-002", role: "Accountant", roleColor: ROLE_COLORS["Accountant"], useCaseCount: 3, approvalRequired: true, description: "Post approved journal entries to the general ledger and update account balances." },
-  { id: "appr-l1-gl002", type: "approval", x: 820, y: 304, label: "L1", color: MODULE_COLORS.fin, approvalLevel: "L1" },
-  { id: "doc-gl002", type: "document", x: 960, y: 304, label: "GL Report", moduleId: "fin" },
-
-  /* Row 2 – AP branch */
-  { id: "tx-ap001", type: "transaction", x: 520, y: 520, label: "AP Invoice Processing", moduleId: "fin", color: MODULE_COLORS.fin, code: "AP-001", role: "Accountant", roleColor: ROLE_COLORS["Accountant"], useCaseCount: 6, approvalRequired: true, description: "Process vendor invoices, match with purchase orders and goods receipts, prepare payment proposals." },
-  { id: "appr-l1-ap001", type: "approval", x: 820, y: 544, label: "L1", color: MODULE_COLORS.fin, approvalLevel: "L1" },
-  { id: "dec-ap001", type: "decision", x: 1000, y: 524, label: "> $10K?", decisionLabel: "Amount > $10K?" },
-  { id: "appr-l2-ap001", type: "approval", x: 1180, y: 544, label: "L2", color: "#F3350C", approvalLevel: "L2" },
-  { id: "doc-ap001", type: "document", x: 1340, y: 544, label: "AP Invoice PDF", moduleId: "fin" },
-
-  /* Row 3 – Inventory Module */
-  { id: "mod-inv", type: "module", x: 220, y: 780, label: "Inventory & Warehouse", moduleId: "inv", color: MODULE_COLORS.inv },
-
-  { id: "tx-gr001", type: "transaction", x: 520, y: 740, label: "Goods Receipt", moduleId: "inv", color: MODULE_COLORS.inv, code: "GR-001", role: "Storekeeper", roleColor: ROLE_COLORS["Storekeeper"], useCaseCount: 5, approvalRequired: true, description: "Record incoming goods from vendors, update inventory quantities, and perform quality checks." },
-  { id: "appr-l1-gr001", type: "approval", x: 820, y: 764, label: "L1", color: MODULE_COLORS.inv, approvalLevel: "L1" },
-  { id: "doc-gr001", type: "document", x: 960, y: 764, label: "GRN Document", moduleId: "inv" },
-
-  { id: "tx-st001", type: "transaction", x: 520, y: 940, label: "Stock Transfer", moduleId: "inv", color: MODULE_COLORS.inv, code: "ST-001", role: "Storekeeper", roleColor: ROLE_COLORS["Storekeeper"], useCaseCount: 3, approvalRequired: false, description: "Transfer inventory between warehouse locations and update stock levels." },
-  { id: "doc-st001", type: "document", x: 820, y: 964, label: "Transfer Note", moduleId: "inv" },
-
-  /* Row 4 – Purchase Module */
-  { id: "mod-pur", type: "module", x: 220, y: 1140, label: "Purchase & Procurement", moduleId: "pur", color: MODULE_COLORS.pur },
-
-  { id: "tx-pr001", type: "transaction", x: 520, y: 1120, label: "Purchase Requisition", moduleId: "pur", color: MODULE_COLORS.pur, code: "PR-001", role: "Purchase Officer", roleColor: ROLE_COLORS["Purchase Officer"], useCaseCount: 4, approvalRequired: true, description: "Create purchase requisitions for goods and services, route for departmental approval." },
-  { id: "appr-l1-pr001", type: "approval", x: 820, y: 1144, label: "L1", color: MODULE_COLORS.pur, approvalLevel: "L1" },
-  { id: "doc-pr001", type: "document", x: 960, y: 1144, label: "PR Document", moduleId: "pur" },
-
-  { id: "tx-po001", type: "transaction", x: 520, y: 1280, label: "Purchase Order", moduleId: "pur", color: MODULE_COLORS.pur, code: "PO-001", role: "Purchase Officer", roleColor: ROLE_COLORS["Purchase Officer"], useCaseCount: 7, approvalRequired: true, description: "Convert approved requisitions to purchase orders, send to vendors, track acknowledgments." },
-  { id: "appr-l1-po001", type: "approval", x: 820, y: 1290, label: "L1", color: MODULE_COLORS.pur, approvalLevel: "L1" },
-  { id: "appr-l2-po001", type: "approval", x: 980, y: 1290, label: "L2", color: MODULE_COLORS.pur, approvalLevel: "L2" },
-  { id: "doc-po001", type: "document", x: 1140, y: 1290, label: "PO PDF", moduleId: "pur" },
-
-  /* End node */
-  { id: "end", type: "end", x: 1600, y: 680, label: "End" },
-];
-
-const connectionsData: Connection[] = [
-  { from: "start", to: "mod-fin", style: "solid" },
-  { from: "mod-fin", to: "tx-gl001", style: "solid" },
-  { from: "mod-fin", to: "tx-gl002", style: "solid" },
-  { from: "mod-fin", to: "tx-ap001", style: "solid" },
-  { from: "tx-gl001", to: "appr-l1-gl001", style: "dashed" },
-  { from: "appr-l1-gl001", to: "doc-gl001", style: "solid" },
-  { from: "tx-gl002", to: "appr-l1-gl002", style: "dashed" },
-  { from: "appr-l1-gl002", to: "doc-gl002", style: "solid" },
-  { from: "tx-ap001", to: "appr-l1-ap001", style: "dashed" },
-  { from: "appr-l1-ap001", to: "dec-ap001", style: "solid" },
-  { from: "dec-ap001", to: "appr-l2-ap001", style: "dotted", label: "Yes" },
-  { from: "dec-ap001", to: "doc-ap001", style: "solid", label: "No" },
-  { from: "appr-l2-ap001", to: "doc-ap001", style: "solid" },
-  { from: "doc-ap001", to: "mod-inv", style: "solid" },
-  { from: "mod-inv", to: "tx-gr001", style: "solid" },
-  { from: "mod-inv", to: "tx-st001", style: "solid" },
-  { from: "tx-gr001", to: "appr-l1-gr001", style: "dashed" },
-  { from: "appr-l1-gr001", to: "doc-gr001", style: "solid" },
-  { from: "tx-st001", to: "doc-st001", style: "solid" },
-  { from: "mod-pur", to: "tx-pr001", style: "solid" },
-  { from: "mod-pur", to: "tx-po001", style: "solid" },
-  { from: "tx-pr001", to: "appr-l1-pr001", style: "dashed" },
-  { from: "appr-l1-pr001", to: "doc-pr001", style: "solid" },
-  { from: "tx-po001", to: "appr-l1-po001", style: "dashed" },
-  { from: "appr-l1-po001", to: "appr-l2-po001", style: "dashed" },
-  { from: "appr-l2-po001", to: "doc-po001", style: "solid" },
-  { from: "doc-gl001", to: "end", style: "solid" },
-  { from: "doc-gl002", to: "end", style: "solid" },
-  { from: "doc-ap001", to: "end", style: "solid" },
-  { from: "doc-gr001", to: "end", style: "solid" },
-  { from: "doc-st001", to: "end", style: "solid" },
-  { from: "doc-pr001", to: "end", style: "solid" },
-  { from: "doc-po001", to: "end", style: "solid" },
-];
+const connectionsData: Connection[] = [];
 
 /* ------------------------------------------------------------------ */
 /*  HELPER: Build node lookup map                                      */
@@ -901,7 +820,7 @@ export default function RoadmapGenerator() {
           {/* Center: Client / Manual info */}
           <div className="flex flex-col items-center">
             <span className="text-sm font-semibold text-black">
-              Acme Manufacturing Pte Ltd
+              No client selected
             </span>
             <span className="text-xs text-[#434343]">
               Operations Manual — FY2025

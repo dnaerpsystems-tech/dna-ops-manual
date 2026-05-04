@@ -221,18 +221,6 @@ function ActivityFeed({ modules, clients }: { modules: Module[]; clients: Client
     });
   }
 
-  // Fallback to default items if no data
-  const fallbackItems = [
-    { color: 'bg-status-green', text: 'Use cases selected for Al-Rashid Trading', detail: '12 of 48 approved', time: '2h ago' },
-    { color: 'bg-status-amber', text: 'Approval gateways configured for Nile Logistics', detail: '', time: '4h ago' },
-    { color: 'bg-status-blue', text: 'New client Gulf Manufacturing added by Sarah', detail: '', time: '6h ago' },
-    { color: 'bg-dna-silver', text: 'Role definitions updated for Cairo Pharma', detail: '', time: '1d ago' },
-    { color: 'bg-status-green', text: 'Roadmap generated for Delta Construction', detail: '', time: '1d ago' },
-    { color: 'bg-status-amber', text: 'Step 4 of 8 — Al-Rashid Trading manual in progress', detail: '', time: '2d ago' },
-  ];
-
-  const displayItems = activityItems.length > 0 ? activityItems : fallbackItems;
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -245,7 +233,9 @@ function ActivityFeed({ modules, clients }: { modules: Module[]; clients: Client
         <button className="text-sm font-medium text-dna-pomegranate hover:underline">View All</button>
       </div>
       <div className="flex flex-col">
-        {displayItems.map((item, i) => (
+        {activityItems.length === 0 ? (
+          <div className="py-10 text-center text-sm text-dna-silver">No activity yet.</div>
+        ) : activityItems.map((item, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, x: -10 }}
@@ -296,17 +286,6 @@ function ManualProgress({ clients }: { clients: Client[] }) {
     percent: Math.min((i + 2) * 12 + 10, 95),
   }));
 
-  // Fallback mock data if no clients
-  const fallbackClients = [
-    { name: 'Acme Corp', industry: 'Manufacturing', step: 6, total: 8, percent: 75 },
-    { name: 'Nile Logistics', industry: 'Logistics', step: 3, total: 8, percent: 38 },
-    { name: 'Al-Rashid Trading', industry: 'Trading', step: 4, total: 8, percent: 50 },
-    { name: 'Gulf Manufacturing', industry: 'Manufacturing', step: 2, total: 8, percent: 25 },
-    { name: 'Cairo Pharma', industry: 'Pharmaceuticals', step: 7, total: 8, percent: 88 },
-  ];
-
-  const progressClients = displayClients.length > 0 ? displayClients : fallbackClients;
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -319,7 +298,9 @@ function ManualProgress({ clients }: { clients: Client[] }) {
         <button className="text-sm font-medium text-dna-pomegranate hover:underline">View All Clients</button>
       </div>
       <div className="flex gap-4 overflow-x-auto pb-2">
-        {progressClients.map((client, i) => (
+        {displayClients.length === 0 ? (
+          <div className="py-10 text-center text-sm text-dna-silver">No client manuals yet.</div>
+        ) : displayClients.map((client, i) => (
           <motion.div
             key={client.name}
             initial={{ opacity: 0, y: 16 }}
@@ -454,15 +435,7 @@ function RecentIssues({ issues }: { issues: BugIssue[] }) {
   };
 
   const displayIssues = issues.slice(0, 5);
-
-  // Fallback mock data if no issues
-  const fallbackIssues = [
-    { priority: 'high', color: 'bg-status-red', title: 'Purchase order approval flow not configuring', client: 'Nile Logistics', status: 'Open', statusClass: 'bg-[#FEE2E2] text-[#DC2626]' },
-    { priority: 'medium', color: 'bg-status-amber', title: 'Missing use case for stock transfer', client: 'Al-Rashid', status: 'In Progress', statusClass: 'bg-[#FEF3C7] text-[#D97706]' },
-    { priority: 'low', color: 'bg-status-blue', title: 'Client logo not loading in preview', client: 'Acme Corp', status: 'Resolved', statusClass: 'bg-[#D1FAE5] text-[#059669]' },
-  ];
-
-  return (
+    return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -495,44 +468,14 @@ function RecentIssues({ issues }: { issues: BugIssue[] }) {
                 </div>
               </motion.div>
             ))
-          : fallbackIssues.map((issue, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7 + i * 0.1, duration: 0.3 }}
-                className="flex items-start gap-3"
-              >
-                <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${issue.color}`} />
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-dna-black">{issue.title}</p>
-                  <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-dna-tundora">{issue.client}</span>
-                    <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${issue.statusClass}`}>
-                      {issue.status}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+          : <div className="py-8 text-center text-sm text-dna-silver">No recent issues.</div>}
       </div>
     </motion.div>
   );
 }
 
 /* ──────────── Module Coverage Chart ──────────── */
-const moduleData = [
-  { name: 'Financial Management', percent: 85 },
-  { name: 'Inventory & Warehouse', percent: 72 },
-  { name: 'Purchase & Procurement', percent: 68 },
-  { name: 'Sales & CRM', percent: 64 },
-  { name: 'Manufacturing', percent: 45 },
-  { name: 'Human Resources', percent: 38 },
-  { name: 'Fixed Assets', percent: 32 },
-  { name: 'Project Management', percent: 28 },
-];
-
-function ModuleCoverage() {
+function ModuleCoverage({ modules }: { modules: Module[] }) {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const navigate = useNavigate();
 
@@ -553,9 +496,11 @@ function ModuleCoverage() {
         </button>
       </div>
       <div className="flex flex-col gap-3">
-        {moduleData.map((mod, i) => (
+        {modules.length === 0 ? (
+          <div className="py-10 text-center text-sm text-dna-silver">No active modules found.</div>
+        ) : modules.map((mod, i) => (
           <div
-            key={mod.name}
+            key={mod.id ?? mod.name}
             className="flex items-center gap-4"
             onMouseEnter={() => setHoveredIdx(i)}
             onMouseLeave={() => setHoveredIdx(null)}
@@ -565,7 +510,7 @@ function ModuleCoverage() {
               <motion.div
                 className="h-full rounded"
                 initial={{ width: 0 }}
-                animate={{ width: `${mod.percent}%` }}
+                animate={{ width: '0%' }}
                 transition={{ delay: 0.8 + i * 0.1, duration: 0.8, ease }}
                 style={{
                   backgroundColor: hoveredIdx === i ? '#F3350C' : '#000000',
@@ -573,7 +518,7 @@ function ModuleCoverage() {
                 }}
               />
             </div>
-            <span className="text-xs font-semibold text-dna-black w-10 shrink-0">{mod.percent}%</span>
+            <span className="text-xs font-semibold text-dna-black w-10 shrink-0">0%</span>
           </div>
         ))}
       </div>
@@ -633,7 +578,7 @@ export default function Dashboard() {
       </div>
 
       {/* Module Coverage - Full Width */}
-      <ModuleCoverage />
+      <ModuleCoverage modules={recentModules} />
     </div>
   );
 }

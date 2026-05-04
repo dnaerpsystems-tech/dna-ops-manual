@@ -3,7 +3,7 @@
 > **Document Type:** Living Project Plan
 > **Project:** DNA Client Operations Manual App
 > **Product:** DNA ERP by Solution ERP
-> **Version:** 2.0.3
+> **Version:** 2.0.4
 > **Last Updated:** 2026-05-04
 > **Status:** Stage 3 — Production Deployed, Vercel & GitHub Live
 > **Owner:** Solution ERP Development Team (Abdullah Khadim)
@@ -396,6 +396,7 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Date | Version | Author | Description |
 |------|---------|--------|-------------|
+| 2026-05-04 | 2.0.4 | Codex | **Dummy Data Removed** - Removed hardcoded local sample/demo data from app pages, cleared live Supabase dummy client/workflow/project/demo-account rows, preserved ERP master library records, verified production build, and confirmed local dev server responds. |
 | 2026-05-04 | 2.0.3 | Codex | **Brand Guidelines Source Confirmed** - Set `https://same-jlt3a7nn4lo-latest.netlify.app/` as the authoritative source for all DNA branding, visual design, UI styling, typography, color, imagery, iconography, accessibility, and motion decisions. |
 | 2026-05-04 | 2.0.2 | Codex | **Local Development Baseline Established** - Cloned the GitHub project locally, installed dependencies, generated `package-lock.json`, verified production build, started Vite dev server at `http://127.0.0.1:5173/`, and recorded current lint backlog. |
 | 2026-05-04 | 2.0.1 | Codex | **Supabase Management API Token Updated** - Replaced the stored Management API token after project owner provided a fresh token for future authorized Supabase administrative operations. |
@@ -456,6 +457,7 @@ This stage encompasses all production deployment activities: GitHub repository c
 | KI-007 | 2026-05-04 | Client logo upload not implemented | Feature | Text-only branding | Phase 6 — Add Supabase Storage integration |
 | KI-008 | 2026-05-04 | No email notification system | Feature | Manual communication only | Phase 9 — Add email integration (Resend/SendGrid) |
 | KI-009 | 2026-05-04 | ESLint currently reports 97 errors, mainly React fast-refresh/component purity rules and explicit `any` usage in data hooks/services | Technical Debt | Production build passes; lint is tracked separately before strict CI enforcement | Phase 8 - Resolve lint backlog and add CI checks |
+| KI-010 | 2026-05-04 | Stored Supabase Management API token currently returns 401 Unauthorized; direct PostgreSQL connection works with the stored database password | Access | Use direct PostgreSQL for authorized database operations | Replace with a fresh Management API token if Management API migrations are needed |
 
 ---
 
@@ -523,25 +525,25 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Table | Purpose | Records |
 |-------|---------|---------|
-| `modules` | 12 DNA ERP modules | 12 |
-| `transactions` | Module-level transactions | 30+ |
-| `use_cases` | Transaction use cases with documentation | 50+ |
-| `clients` | Client organizations | Sample data |
-| `user_accounts` | Consultant user accounts | Auto-created via trigger |
-| `client_manuals` | Generated operation manuals | — |
-| `manual_selections` | Wizard step selections | — |
-| `approval_gateways` | Approval workflow rules | — |
-| `roles` | Client role definitions | 12 standard roles |
-| `role_responsibilities` | Role-to-module mappings | — |
-| `roadmaps` | Generated roadmap metadata | — |
-| `roadmap_nodes` | Process flow nodes | — |
-| `roadmap_edges` | Process flow connections | — |
-| `shared_links` | Client shareable links | — |
-| `change_logs` | Audit trail | — |
-| `bugs_issues` | Issue/bug tracking | — |
-| `project_plan` | Implementation milestones | — |
-| `optional_features` | Feature flags | — |
-| `tasks_on_hold` | Deferred tasks | — |
+| `modules` | DNA ERP modules | 10 master-library records |
+| `transactions` | Module-level transactions | 20 master-library records |
+| `use_cases` | Transaction use cases with documentation | 20 master-library records |
+| `clients` | Client organizations | 0 production records after dummy cleanup |
+| `user_accounts` | Consultant user accounts | 0 production records after dummy cleanup; auto-created via trigger for real users |
+| `client_manuals` | Generated operation manuals | 0 production records after dummy cleanup |
+| `manual_selections` | Wizard step selections | 0 production records after dummy cleanup |
+| `approval_gateways` | Approval workflow rules | 0 production records after dummy cleanup |
+| `roles` | Client role definitions | 0 production records after dummy cleanup |
+| `role_responsibilities` | Role-to-module mappings | 0 production records after dummy cleanup |
+| `roadmaps` | Generated roadmap metadata | 0 production records after dummy cleanup |
+| `roadmap_nodes` | Process flow nodes | 0 production records after dummy cleanup |
+| `roadmap_edges` | Process flow connections | 0 production records after dummy cleanup |
+| `shared_links` | Client shareable links | 0 production records after dummy cleanup |
+| `change_logs` | Audit trail | 0 production records after dummy cleanup |
+| `bugs_issues` | Issue/bug tracking | 0 production records after dummy cleanup |
+| `project_plan` | Implementation milestones | 0 production records after dummy cleanup |
+| `optional_features` | Feature flags | 0 production records after dummy cleanup |
+| `tasks_on_hold` | Deferred tasks | 0 production records after dummy cleanup |
 
 ### 13.3 Key Indexing Strategy
 
@@ -571,6 +573,12 @@ All 19 tables have RLS enabled with 81 policies:
 **Decision:** Follow a "Clean Enterprise" aesthetic — professional, minimal, content-focused.
 
 **Rationale:** The app is a business tool used by professionals. The design should feel premium but not distracting. Content (the operational manuals) is the hero.
+
+### 14.1.0 No Dummy Data Rule
+
+**Decision:** The application must not display hardcoded dummy, sample, demo, or mock business records in local, preview, or production environments. Empty database tables should render empty states and guide users to create real records.
+
+**Implementation Rule:** Any future seed data must be explicitly requested, clearly marked as seed/test-only, and removed or isolated before production use. Live Supabase client/workflow/project/demo-account tables were cleared on 2026-05-04; ERP master-library records were preserved.
 
 ### 14.1.1 Brand Guidelines Source of Truth
 

@@ -311,7 +311,7 @@ export default function Clients() {
                 </Label>
                 <Input
                   id="name"
-                  placeholder="e.g. Acme Corporation"
+                  placeholder="Company name"
                   value={formData.name}
                   onChange={(e) => handleInputChange('name', e.target.value)}
                   aria-invalid={!!formErrors.name}
@@ -328,7 +328,7 @@ export default function Clients() {
                 </Label>
                 <Input
                   id="code"
-                  placeholder="e.g. ACME"
+                  placeholder="Company code"
                   value={formData.code}
                   onChange={(e) => handleInputChange('code', e.target.value)}
                   aria-invalid={!!formErrors.code}

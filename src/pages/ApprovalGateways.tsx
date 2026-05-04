@@ -76,76 +76,10 @@ interface FlowNode {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SAMPLE DATA
+   EMPTY DATA
    ═══════════════════════════════════════════════════════════ */
 
-const SAMPLE_GATES: ApprovalGate[] = [
-  {
-    id: '1',
-    useCase: 'Post Journal Voucher with GST Allocation',
-    transaction: 'Journal Voucher',
-    module: 'General Ledger',
-    approvalLevel: 'Level 1',
-    approverRole: 'Finance Manager',
-    client: 'Acme Corp',
-    status: 'Configured',
-    approvalRequired: true,
-    sequence: 1,
-    slaHours: 24,
-  },
-  {
-    id: '2',
-    useCase: 'Approve Purchase Order Above Threshold',
-    transaction: 'Purchase Order',
-    module: 'Procurement',
-    approvalLevel: 'Level 2',
-    approverRole: 'General Manager',
-    client: 'Beta Industries',
-    status: 'Pending',
-    approvalRequired: true,
-    sequence: 2,
-    slaHours: 48,
-  },
-  {
-    id: '3',
-    useCase: 'Record Goods Receipt with Discrepancy',
-    transaction: 'Goods Receipt PO',
-    module: 'Inventory',
-    approvalLevel: 'Level 1',
-    approverRole: 'Operations Manager',
-    client: 'Gamma Traders',
-    status: 'Needs Review',
-    approvalRequired: true,
-    sequence: 1,
-    slaHours: 12,
-  },
-  {
-    id: '4',
-    useCase: 'Generate Sales Invoice for Export',
-    transaction: 'Sales Invoice',
-    module: 'Sales',
-    approvalLevel: 'Level 1',
-    approverRole: 'Accountant',
-    client: 'Delta Exports',
-    status: 'Configured',
-    approvalRequired: true,
-    sequence: 1,
-    slaHours: 24,
-  },
-  {
-    id: '5',
-    useCase: 'Process Customer Payment on Account',
-    transaction: 'Incoming Payment',
-    module: 'Accounts Receivable',
-    approvalLevel: 'Level 1',
-    approverRole: 'Accountant',
-    client: 'Acme Corp',
-    status: 'Configured',
-    approvalRequired: false,
-    sequence: 0,
-    slaHours: 8,
-  },
-];
+const INITIAL_GATES: ApprovalGate[] = [];
 
 const FLOW_NODES: FlowNode[] = [
   { id: 'req', label: 'Requester', role: 'Requester', level: 0, color: '#C7C7C7' },
@@ -166,7 +100,7 @@ const FLOW_EDGES = [
 ];
 
 const MODULES = ['General Ledger', 'Procurement', 'Inventory', 'Sales', 'Accounts Receivable', 'Accounts Payable', 'Banking'];
-const CLIENTS = ['All Clients', 'Acme Corp', 'Beta Industries', 'Gamma Traders', 'Delta Exports'];
+const CLIENTS = ['All Clients'];
 const ROLES = ['Finance Manager', 'General Manager', 'Operations Manager', 'Department Head', 'Accountant', 'Owner', 'Approver'];
 
 /* ═══════════════════════════════════════════════════════════
@@ -422,7 +356,7 @@ function ApprovalDrawer({ open, onClose, initialData }: {
                     <SelectValue placeholder="Select use case" />
                   </SelectTrigger>
                   <SelectContent>
-                    {SAMPLE_GATES.map((g) => (
+                    {INITIAL_GATES.map((g) => (
                       <SelectItem key={g.id} value={g.useCase}>{g.useCase}</SelectItem>
                     ))}
                   </SelectContent>
@@ -569,7 +503,7 @@ export default function ApprovalGateways() {
   const [selectedRows, setSelectedRows] = useState<Set<string>>(new Set());
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingGate, setEditingGate] = useState<ApprovalGate | null>(null);
-  const [gates] = useState<ApprovalGate[]>(SAMPLE_GATES);
+  const [gates] = useState<ApprovalGate[]>(INITIAL_GATES);
 
   const toggleRow = (id: string) => {
     const next = new Set(selectedRows);

@@ -105,57 +105,20 @@ interface TodoItem {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SAMPLE DATA
+   EMPTY DATA
    ═══════════════════════════════════════════════════════════ */
 
-const ROLES: Role[] = [
-  { id: '1', name: 'Owner', code: 'ROL-OWN', color: '#F3350C', icon: 'Crown', description: 'Full system access with final approval authority.', reportsTo: 'None', status: 'Active', clientCount: 12, permissionCount: 48, modules: 7, transactions: 24, approvals: 8, documents: 12 },
-  { id: '2', name: 'General Manager', code: 'ROL-GM', color: '#7C3AED', icon: 'UserCog', description: 'Oversees all departments and approves high-value transactions.', reportsTo: 'Owner', status: 'Active', clientCount: 10, permissionCount: 42, modules: 6, transactions: 20, approvals: 10, documents: 8 },
-  { id: '3', name: 'Finance Manager', code: 'ROL-FM', color: '#059669', icon: 'Wallet', description: 'Manages financial operations, reporting, and compliance.', reportsTo: 'General Manager', status: 'Active', clientCount: 11, permissionCount: 38, modules: 5, transactions: 16, approvals: 12, documents: 10 },
-  { id: '4', name: 'Accountant', code: 'ROL-ACC', color: '#2563EB', icon: 'Calculator', description: 'Handles day-to-day accounting, journal entries, and reconciliations.', reportsTo: 'Finance Manager', status: 'Active', clientCount: 9, permissionCount: 28, modules: 4, transactions: 14, approvals: 4, documents: 6 },
-  { id: '5', name: 'Purchase Officer', code: 'ROL-PO', color: '#D97706', icon: 'ShoppingCart', description: 'Manages procurement, vendor relations, and purchase orders.', reportsTo: 'Finance Manager', status: 'Active', clientCount: 8, permissionCount: 24, modules: 3, transactions: 10, approvals: 6, documents: 8 },
-  { id: '6', name: 'Storekeeper', code: 'ROL-SK', color: '#434343', icon: 'Warehouse', description: 'Manages inventory, stock movements, and goods receipts.', reportsTo: 'Operations Manager', status: 'Active', clientCount: 7, permissionCount: 20, modules: 2, transactions: 8, approvals: 3, documents: 5 },
-  { id: '7', name: 'Sales Executive', code: 'ROL-SE', color: '#0891B2', icon: 'TrendingUp', description: 'Handles sales orders, customer relations, and invoicing.', reportsTo: 'Operations Manager', status: 'Active', clientCount: 8, permissionCount: 22, modules: 3, transactions: 9, approvals: 4, documents: 7 },
-  { id: '8', name: 'Operations Manager', code: 'ROL-OM', color: '#885FF2', icon: 'Settings', description: 'Oversees operations including inventory, sales, and logistics.', reportsTo: 'General Manager', status: 'Active', clientCount: 9, permissionCount: 35, modules: 4, transactions: 15, approvals: 8, documents: 6 },
-  { id: '9', name: 'Department Head', code: 'ROL-DH', color: '#0E0486', icon: 'Users', description: 'Leads a department and approves internal requests.', reportsTo: 'General Manager', status: 'Active', clientCount: 6, permissionCount: 30, modules: 3, transactions: 12, approvals: 6, documents: 4 },
-  { id: '10', name: 'Approver', code: 'ROL-APP', color: '#10B981', icon: 'ShieldCheck', description: 'Has approval authority for designated transactions.', reportsTo: 'Department Head', status: 'Active', clientCount: 5, permissionCount: 18, modules: 2, transactions: 8, approvals: 8, documents: 2 },
-  { id: '11', name: 'Validator', code: 'ROL-VAL', color: '#E45E35', icon: 'Eye', description: 'Reviews and validates transaction accuracy and compliance.', reportsTo: 'Finance Manager', status: 'Active', clientCount: 4, permissionCount: 16, modules: 2, transactions: 6, approvals: 2, documents: 3 },
-  { id: '12', name: 'Requester', code: 'ROL-REQ', color: '#C7C7C7', icon: 'Edit3', description: 'Initiates transactions and requests approval.', reportsTo: 'Department Head', status: 'Active', clientCount: 10, permissionCount: 12, modules: 2, transactions: 5, approvals: 0, documents: 2 },
-];
+const ROLES: Role[] = [];
 
-const MODULE_ACCESS: RoleModuleAccess[] = [
-  { module: 'General Ledger', canView: true, canEdit: true, canApprove: true },
-  { module: 'Procurement', canView: true, canEdit: true, canApprove: false },
-  { module: 'Inventory', canView: true, canEdit: false, canApprove: false },
-  { module: 'Sales', canView: true, canEdit: true, canApprove: true },
-  { module: 'Accounts Receivable', canView: true, canEdit: true, canApprove: false },
-  { module: 'Banking', canView: true, canEdit: false, canApprove: true },
-];
+const MODULE_ACCESS: RoleModuleAccess[] = [];
 
-const TRANSACTION_PERMS: TransactionPerm[] = [
-  { transaction: 'Journal Voucher', code: 'JV-001', canView: true, canEdit: true, canApprove: true, canGenerate: true },
-  { transaction: 'Purchase Order', code: 'PO-001', canView: true, canEdit: true, canApprove: true, canGenerate: true },
-  { transaction: 'Goods Receipt', code: 'GR-001', canView: true, canEdit: true, canApprove: false, canGenerate: false },
-  { transaction: 'Sales Invoice', code: 'SI-001', canView: true, canEdit: true, canApprove: true, canGenerate: true },
-  { transaction: 'Incoming Payment', code: 'IP-001', canView: true, canEdit: true, canApprove: false, canGenerate: false },
-  { transaction: 'Outgoing Payment', code: 'OP-001', canView: true, canEdit: false, canApprove: true, canGenerate: false },
-];
+const TRANSACTION_PERMS: TransactionPerm[] = [];
 
-const APPROVAL_CONFIGS: ApprovalConfig[] = [
-  { transaction: 'Purchase Order', level: 'Level 1', threshold: '$5,000', canOverride: true, escalateTo: 'General Manager' },
-  { transaction: 'Sales Invoice', level: 'Level 1', threshold: '$10,000', canOverride: false, escalateTo: 'Finance Manager' },
-  { transaction: 'Journal Voucher', level: 'Level 2', threshold: '$25,000', canOverride: true, escalateTo: 'Owner' },
-  { transaction: 'Outgoing Payment', level: 'Level 1', threshold: '$50,000', canOverride: false, escalateTo: 'General Manager' },
-];
+const APPROVAL_CONFIGS: ApprovalConfig[] = [];
 
-const INITIAL_TODOS: TodoItem[] = [
-  { id: '1', task: 'Review pending approvals', frequency: 'Daily', relatedModule: 'General Ledger', completed: false },
-  { id: '2', task: 'Reconcile bank statements', frequency: 'Weekly', relatedModule: 'Banking', completed: true },
-  { id: '3', task: 'Generate aging report', frequency: 'Monthly', relatedModule: 'Accounts Receivable', completed: false },
-  { id: '4', task: 'Verify vendor invoices', frequency: 'Daily', relatedModule: 'Procurement', completed: false },
-];
+const INITIAL_TODOS: TodoItem[] = [];
 
-const CLIENTS = ['All Clients', 'Acme Corp', 'Beta Industries', 'Gamma Traders', 'Delta Exports'];
+const CLIENTS = ['All Clients'];
 const MODULES = ['General Ledger', 'Procurement', 'Inventory', 'Sales', 'Accounts Receivable', 'Banking'];
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
@@ -617,7 +580,7 @@ function RoleDetailTabs({ role }: { role: Role }) {
    ═══════════════════════════════════════════════════════════ */
 
 export default function RoleSetup() {
-  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(ROLES[0].id);
+  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
   const [clientFilter, setClientFilter] = useState('All Clients');
 
   const selectedRole = ROLES.find((r) => r.id === selectedRoleId) || null;

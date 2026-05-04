@@ -156,107 +156,17 @@ interface WizardData {
   shareEnabled: boolean;
 }
 
-// ─── Sample Data ───
+// ─── Empty Data ───
 
-const SAMPLE_CLIENTS: SampleClient[] = [
-  { id: 'c1', name: 'Acme Manufacturing Co.', industry: 'Manufacturing', contactName: 'John Smith', contactEmail: 'john@acme.com', contactPhone: '+1 (555) 123-4567' },
-  { id: 'c2', name: 'Nile Logistics LLC', industry: 'Logistics', contactName: 'Sarah Johnson', contactEmail: 'sarah@nile.com', contactPhone: '+1 (555) 234-5678' },
-  { id: 'c3', name: 'Al-Rashid Trading Group', industry: 'Trading', contactName: 'Mohammad Al-Rashid', contactEmail: 'mohammad@alrashid.com', contactPhone: '+1 (555) 345-6789' },
-  { id: 'c4', name: 'Gulf Petrochemicals', industry: 'Petrochemicals', contactName: 'Fatima Hassan', contactEmail: 'fatima@gulfpetro.com', contactPhone: '+1 (555) 456-7890' },
-];
+const CLIENT_OPTIONS: SampleClient[] = [];
 
-const MODULES: ModuleDef[] = [
-  { id: 'mod1', name: 'Financial Management', color: '#059669', icon: 'Landmark', transactionCount: 12 },
-  { id: 'mod2', name: 'Inventory & Warehouse', color: '#D97706', icon: 'Warehouse', transactionCount: 10 },
-  { id: 'mod3', name: 'Purchase & Procurement', color: '#F3350C', icon: 'ShoppingCart', transactionCount: 8 },
-  { id: 'mod4', name: 'Sales & CRM', color: '#3B82F6', icon: 'ShoppingBag', transactionCount: 9 },
-  { id: 'mod5', name: 'HR & Payroll', color: '#7C3AED', icon: 'Users', transactionCount: 7 },
-  { id: 'mod6', name: 'Manufacturing', color: '#0891B2', icon: 'Factory', transactionCount: 11 },
-  { id: 'mod7', name: 'General Ledger', color: '#2563EB', icon: 'BookOpen', transactionCount: 14 },
-  { id: 'mod8', name: 'Fixed Assets', color: '#885FF2', icon: 'Archive', transactionCount: 6 },
-  { id: 'mod9', name: 'Project Accounting', color: '#10B981', icon: 'TrendingUp', transactionCount: 5 },
-  { id: 'mod10', name: 'Payroll', color: '#E45E35', icon: 'DollarSign', transactionCount: 8 },
-  { id: 'mod11', name: 'CRM', color: '#0E0486', icon: 'UserCircle', transactionCount: 7 },
-  { id: 'mod12', name: 'Reporting & Analytics', color: '#434343', icon: 'BarChart3', transactionCount: 10 },
-];
+const MODULES: ModuleDef[] = [];
 
-const TRANSACTIONS: TransactionDef[] = [
-  // Financial Management
-  { id: 't1', moduleId: 'mod1', code: 'FM-001', name: 'Journal Voucher Entry', description: 'Create and post journal vouchers for general accounting entries', useCaseCount: 3 },
-  { id: 't2', moduleId: 'mod1', code: 'FM-002', name: 'Bank Reconciliation', description: 'Match bank statements with system transactions', useCaseCount: 3 },
-  { id: 't3', moduleId: 'mod1', code: 'FM-003', name: 'Period-End Closing', description: 'Execute month-end and year-end closing procedures', useCaseCount: 4 },
-  { id: 't4', moduleId: 'mod1', code: 'FM-004', name: 'Budget Allocation', description: 'Allocate and distribute budgets across departments', useCaseCount: 2 },
-  // Inventory & Warehouse
-  { id: 't5', moduleId: 'mod2', code: 'IW-001', name: 'Goods Receipt', description: 'Receive and record incoming inventory items', useCaseCount: 3 },
-  { id: 't6', moduleId: 'mod2', code: 'IW-002', name: 'Stock Transfer', description: 'Transfer inventory between warehouse locations', useCaseCount: 3 },
-  { id: 't7', moduleId: 'mod2', code: 'IW-003', name: 'Cycle Count', description: 'Perform periodic physical inventory counts', useCaseCount: 4 },
-  { id: 't8', moduleId: 'mod2', code: 'IW-004', name: 'Inventory Adjustment', description: 'Adjust inventory quantities and values', useCaseCount: 2 },
-  // Purchase & Procurement
-  { id: 't9', moduleId: 'mod3', code: 'PP-001', name: 'Purchase Requisition', description: 'Create and submit purchase requisitions', useCaseCount: 3 },
-  { id: 't10', moduleId: 'mod3', code: 'PP-002', name: 'Purchase Order', description: 'Generate and manage purchase orders', useCaseCount: 3 },
-  { id: 't11', moduleId: 'mod3', code: 'PP-003', name: 'Vendor Invoice Matching', description: 'Match vendor invoices with POs and receipts', useCaseCount: 4 },
-  { id: 't12', moduleId: 'mod3', code: 'PP-004', name: 'Supplier Evaluation', description: 'Evaluate and rate supplier performance', useCaseCount: 2 },
-  // Sales & CRM
-  { id: 't13', moduleId: 'mod4', code: 'SC-001', name: 'Sales Quote', description: 'Create and send sales quotations to prospects', useCaseCount: 3 },
-  { id: 't14', moduleId: 'mod4', code: 'SC-002', name: 'Sales Order', description: 'Process customer sales orders', useCaseCount: 3 },
-  { id: 't15', moduleId: 'mod4', code: 'SC-003', name: 'Customer Invoice', description: 'Generate and send customer invoices', useCaseCount: 4 },
-  { id: 't16', moduleId: 'mod4', code: 'SC-004', name: 'Payment Collection', description: 'Record and reconcile customer payments', useCaseCount: 2 },
-  // HR & Payroll
-  { id: 't17', moduleId: 'mod5', code: 'HR-001', name: 'Employee Onboarding', description: 'Register new employees in the system', useCaseCount: 3 },
-  { id: 't18', moduleId: 'mod5', code: 'HR-002', name: 'Attendance Recording', description: 'Record and manage employee attendance', useCaseCount: 3 },
-  { id: 't19', moduleId: 'mod5', code: 'HR-003', name: 'Leave Request', description: 'Process employee leave requests', useCaseCount: 4 },
-  { id: 't20', moduleId: 'mod5', code: 'HR-004', name: 'Payroll Processing', description: 'Run monthly payroll calculations', useCaseCount: 2 },
-  // General Ledger
-  { id: 't21', moduleId: 'mod7', code: 'GL-001', name: 'Account Posting', description: 'Post transactions to ledger accounts', useCaseCount: 3 },
-  { id: 't22', moduleId: 'mod7', code: 'GL-002', name: 'Trial Balance', description: 'Generate trial balance reports', useCaseCount: 3 },
-  { id: 't23', moduleId: 'mod7', code: 'GL-003', name: 'Financial Statements', description: 'Generate P&L, Balance Sheet, Cash Flow', useCaseCount: 4 },
-  { id: 't24', moduleId: 'mod7', code: 'GL-004', name: 'Intercompany Posting', description: 'Process intercompany transactions', useCaseCount: 2 },
-];
+const TRANSACTIONS: TransactionDef[] = [];
 
-const USE_CASES: UseCaseDef[] = [
-  // FM-001
-  { id: 'uc1', transactionId: 't1', moduleId: 'mod1', name: 'Create Standard JV', description: 'Create a standard journal voucher for routine accounting entries like accruals, deferrals, and adjustments.', moduleColor: '#059669', transactionCode: 'FM-001', transactionName: 'Journal Voucher Entry', approvalRequired: true },
-  { id: 'uc2', transactionId: 't1', moduleId: 'mod1', name: 'Post Recurring JV', description: 'Set up and post recurring journal vouchers for monthly rent, depreciation, and other periodic entries.', moduleColor: '#059669', transactionCode: 'FM-001', transactionName: 'Journal Voucher Entry', approvalRequired: false },
-  { id: 'uc3', transactionId: 't1', moduleId: 'mod1', name: 'Reverse Journal Entry', description: 'Reverse an incorrectly posted journal voucher while maintaining full audit trail.', moduleColor: '#059669', transactionCode: 'FM-001', transactionName: 'Journal Voucher Entry', approvalRequired: true },
-  // FM-002
-  { id: 'uc4', transactionId: 't2', moduleId: 'mod1', name: 'Import Bank Statement', description: 'Import electronic bank statements for automatic matching and reconciliation.', moduleColor: '#059669', transactionCode: 'FM-002', transactionName: 'Bank Reconciliation', approvalRequired: false },
-  { id: 'uc5', transactionId: 't2', moduleId: 'mod1', name: 'Manual Reconciliation', description: 'Manually match unmatched transactions with system records.', moduleColor: '#059669', transactionCode: 'FM-002', transactionName: 'Bank Reconciliation', approvalRequired: true },
-  { id: 'uc6', transactionId: 't2', moduleId: 'mod1', name: 'Reconciliation Report', description: 'Generate detailed reconciliation report for audit purposes.', moduleColor: '#059669', transactionCode: 'FM-002', transactionName: 'Bank Reconciliation', approvalRequired: false },
-  // FM-003
-  { id: 'uc7', transactionId: 't3', moduleId: 'mod1', name: 'Pre-Close Checklist', description: 'Execute pre-closing checklist to ensure all transactions are complete.', moduleColor: '#059669', transactionCode: 'FM-003', transactionName: 'Period-End Closing', approvalRequired: true },
-  { id: 'uc8', transactionId: 't3', moduleId: 'mod1', name: 'Run Close Process', description: 'Execute the period-end closing process with validation checks.', moduleColor: '#059669', transactionCode: 'FM-003', transactionName: 'Period-End Closing', approvalRequired: true },
-  // IW-001
-  { id: 'uc9', transactionId: 't5', moduleId: 'mod2', name: 'Receive PO Goods', description: 'Receive goods against an existing purchase order with quantity verification.', moduleColor: '#D97706', transactionCode: 'IW-001', transactionName: 'Goods Receipt', approvalRequired: false },
-  { id: 'uc10', transactionId: 't5', moduleId: 'mod2', name: 'Receive Non-PO Goods', description: 'Receive goods without a purchase order for emergency or ad-hoc purchases.', moduleColor: '#D97706', transactionCode: 'IW-001', transactionName: 'Goods Receipt', approvalRequired: true },
-  { id: 'uc11', transactionId: 't5', moduleId: 'mod2', name: 'Quality Inspection', description: 'Record quality inspection results before accepting goods into inventory.', moduleColor: '#D97706', transactionCode: 'IW-001', transactionName: 'Goods Receipt', approvalRequired: true },
-  // IW-002
-  { id: 'uc12', transactionId: 't6', moduleId: 'mod2', name: 'Inter-Warehouse Transfer', description: 'Transfer stock between different warehouse locations with tracking.', moduleColor: '#D97706', transactionCode: 'IW-002', transactionName: 'Stock Transfer', approvalRequired: false },
-  { id: 'uc13', transactionId: 't6', moduleId: 'mod2', name: 'Transfer with Approval', description: 'High-value stock transfer requiring managerial approval.', moduleColor: '#D97706', transactionCode: 'IW-002', transactionName: 'Stock Transfer', approvalRequired: true },
-  // PP-001
-  { id: 'uc14', transactionId: 't9', moduleId: 'mod3', name: 'Create PR', description: 'Create a new purchase requisition with item details and justification.', moduleColor: '#F3350C', transactionCode: 'PP-001', transactionName: 'Purchase Requisition', approvalRequired: true },
-  { id: 'uc15', transactionId: 't9', moduleId: 'mod3', name: 'Approve PR', description: 'Review and approve pending purchase requisitions within authority limit.', moduleColor: '#F3350C', transactionCode: 'PP-001', transactionName: 'Purchase Requisition', approvalRequired: true },
-  // GL-001
-  { id: 'uc16', transactionId: 't21', moduleId: 'mod7', name: 'Post AP Invoice', description: 'Post accounts payable invoice to the general ledger with correct account allocation.', moduleColor: '#2563EB', transactionCode: 'GL-001', transactionName: 'Account Posting', approvalRequired: true },
-  { id: 'uc17', transactionId: 't21', moduleId: 'mod7', name: 'Post AR Receipt', description: 'Post accounts receivable receipt with automatic revenue recognition.', moduleColor: '#2563EB', transactionCode: 'GL-001', transactionName: 'Account Posting', approvalRequired: false },
-  { id: 'uc18', transactionId: 't21', moduleId: 'mod7', name: 'Post Manual Entry', description: 'Post a manual GL entry for adjustments and corrections.', moduleColor: '#2563EB', transactionCode: 'GL-001', transactionName: 'Account Posting', approvalRequired: true },
-  // GL-002
-  { id: 'uc19', transactionId: 't22', moduleId: 'mod7', name: 'Generate TB', description: 'Generate trial balance for a specific period with drill-down capability.', moduleColor: '#2563EB', transactionCode: 'GL-002', transactionName: 'Trial Balance', approvalRequired: false },
-];
+const USE_CASES: UseCaseDef[] = [];
 
-const ROLES: RoleDef[] = [
-  { id: 'r1', name: 'System Administrator', color: '#059669', icon: 'Shield', department: 'IT' },
-  { id: 'r2', name: 'Finance Manager', color: '#2563EB', icon: 'Landmark', department: 'Finance' },
-  { id: 'r3', name: 'Accountant', color: '#3B82F6', icon: 'Calculator', department: 'Finance' },
-  { id: 'r4', name: 'AP Clerk', color: '#0891B2', icon: 'Receipt', department: 'Finance' },
-  { id: 'r5', name: 'AR Clerk', color: '#10B981', icon: 'CreditCard', department: 'Finance' },
-  { id: 'r6', name: 'Inventory Manager', color: '#D97706', icon: 'Warehouse', department: 'Operations' },
-  { id: 'r7', name: 'Warehouse Clerk', color: '#F59E0B', icon: 'Package', department: 'Operations' },
-  { id: 'r8', name: 'Procurement Officer', color: '#F3350C', icon: 'ShoppingCart', department: 'Procurement' },
-  { id: 'r9', name: 'Sales Manager', color: '#7C3AED', icon: 'TrendingUp', department: 'Sales' },
-  { id: 'r10', name: 'HR Manager', color: '#885FF2', icon: 'Users', department: 'HR' },
-  { id: 'r11', name: 'Project Manager', color: '#E45E35', icon: 'Briefcase', department: 'Projects' },
-  { id: 'r12', name: 'Report Viewer', color: '#434343', icon: 'BarChart3', department: 'Analytics' },
-];
+const ROLES: RoleDef[] = [];
 
 const STEP_LABELS = [
   'Client & Modules',
@@ -307,7 +217,7 @@ function Step1ClientModules({
   data: WizardData;
   updateData: (patch: Partial<WizardData>) => void;
 }) {
-  const selectedClient = SAMPLE_CLIENTS.find((c) => c.id === data.clientId);
+  const selectedClient = CLIENT_OPTIONS.find((c) => c.id === data.clientId);
 
   const toggleModule = (moduleId: string) => {
     const next = data.selectedModules.includes(moduleId)
@@ -336,7 +246,7 @@ function Step1ClientModules({
                   className="w-full h-10 px-3 pr-10 rounded-lg border border-dna-alto bg-white text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-dna-pomegranate/20 focus:border-dna-pomegranate"
                   value={data.clientId}
                   onChange={(e) => {
-                    const client = SAMPLE_CLIENTS.find((c) => c.id === e.target.value);
+                    const client = CLIENT_OPTIONS.find((c) => c.id === e.target.value);
                     updateData({
                       clientId: e.target.value,
                       clientName: client?.name ?? '',
@@ -345,7 +255,7 @@ function Step1ClientModules({
                   }}
                 >
                   <option value="">Choose a client...</option>
-                  {SAMPLE_CLIENTS.map((c) => (
+                  {CLIENT_OPTIONS.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>

@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Download, Printer, Mail, ChevronDown, FileText, Layers,
   GitPullRequest, ShieldCheck, User, Clock, ArrowRight,
-  BarChart3, Package, ShoppingCart, TrendingUp,
-  Crown, Briefcase, Calculator, CheckCircle2, ChevronRight,
+  CheckCircle2, ChevronRight,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -40,63 +39,31 @@ function cn(...classes: (string | false | null | undefined)[]) {
 /* ═══════════════════════════════════════════════
    Constants
    ═══════════════════════════════════════════════ */
-const CLIENT = 'Acme Corp';
+const CLIENT = 'No Client Selected';
 const PREPARED = 'Solution ERP';
 const VERSION = '2.1';
 const DATE = 'December 15, 2024';
 
-const EXEC_SUM =
-  'Acme Corp is a leading manufacturer of industrial components with operations spanning 3 facilities across the region. This operational manual defines the standardized processes for their DNA ERP implementation, covering financial management, inventory and warehouse operations, procurement, sales and customer relationship management, human resources, and manufacturing operations. The manual serves as the authoritative reference for all system users and provides step-by-step guidance for executing business transactions with full compliance to internal controls and approval policies.';
+const EXEC_SUM = 'No shared manual data is available yet.';
 
 /* ═══════════════════════════════════════════════
    Use Case Data (shared constants)
    ═══════════════════════════════════════════════ */
-const UC1 = { id:'uc-1',name:'Monthly Closing Entries',scenario:'End-of-month financial closing process to finalize accounting period results.',prereq:['Open accounting period','All sub-ledger entries posted','Bank reconciliation completed'],steps:[{s:1,a:'Verify all sub-ledger postings',d:'Check AP, AR, and inventory modules for completeness'},{s:2,a:'Run depreciation calculation',d:'Fixed asset module integration with monthly depreciation'},{s:3,a:'Post adjusting entries',d:'Accruals, prepayments, and period-end adjustments'},{s:4,a:'Generate trial balance',d:'Validate that debits equal credits across all accounts'},{s:5,a:'Close accounting period',d:'Lock period from further changes after review'}],inputs:['Sub-ledger summaries','Depreciation schedules','Accrual worksheets','Bank statements'],outputs:['Closed accounting period','Trial balance report','Financial statements','Audit trail'],appr:true,role:'Finance Manager',dur:'2-3 business days'};
-const UC2 = { id:'uc-2',name:'Journal Voucher Creation',scenario:'Create manual journal entries for non-standard or adjustment transactions.',prereq:['Supporting documentation prepared','Approval memo from department head'],steps:[{s:1,a:'Prepare journal voucher',d:'Enter debit and credit line items with cost center allocation'},{s:2,a:'Attach supporting documents',d:'Upload scanned invoices, memos, or calculations'},{s:3,a:'Submit for approval',d:'Route to Finance Manager for authorization'},{s:4,a:'Post to general ledger',d:'Record in GL after approval is obtained'}],inputs:['Supporting documents','Journal entry form','Cost center details'],outputs:['Posted journal voucher','GL entry with audit trail'],appr:true,role:'Accountant',dur:'1 business day'};
-const UC3 = { id:'uc-3',name:'Vendor Invoice Processing',scenario:'Receive, verify, and process vendor invoices for timely and accurate payment.',prereq:['Purchase order issued and approved','Goods receipt recorded in system'],steps:[{s:1,a:'Receive and scan invoice',d:'Digitize vendor invoice upon receipt'},{s:2,a:'Match to PO and GR',d:'Three-way matching: PO, GR, and invoice quantities/prices'},{s:3,a:'Code to GL accounts',d:'Assign appropriate expense or asset account codes'},{s:4,a:'Apply payment terms',d:'Schedule payment per vendor agreement terms'},{s:5,a:'Approve for payment',d:'Finance Manager authorization for payment run'}],inputs:['Vendor invoice','Purchase order','Goods receipt note','Contract terms'],outputs:['Posted AP invoice','Payment schedule entry','Audit trail'],appr:true,role:'Finance Manager',dur:'2-5 business days'};
-const UC4 = { id:'uc-4',name:'Purchase Goods Receipt',scenario:'Receive purchased materials into warehouse with quality and quantity verification.',prereq:['Purchase order approved and sent','Delivery scheduled with warehouse'],steps:[{s:1,a:'Inspect delivery',d:'Check physical quantities and condition against delivery note'},{s:2,a:'Record receipt in system',d:'Enter goods receipt with batch/lot numbers if applicable'},{s:3,a:'Update stock levels',d:'Real-time inventory update across all locations'},{s:4,a:'Put away stock',d:'Move to designated bin location and confirm in system'}],inputs:['Delivery note','Purchase order','Quality checklist'],outputs:['Goods receipt note','Updated stock levels','Bin location assignment'],appr:false,role:'Storekeeper',dur:'Same day'};
-const UC5 = { id:'uc-5',name:'Inter-Warehouse Transfer',scenario:'Move stock between facility locations to balance inventory levels.',prereq:['Transfer request approved by GM','Source warehouse has sufficient stock'],steps:[{s:1,a:'Create transfer order',d:'Specify source, destination, items, quantities, and reason'},{s:2,a:'Pick stock at source',d:'Collect items from source location and verify'},{s:3,a:'Ship to destination',d:'Update in-transit status and record shipment details'},{s:4,a:'Receive at destination',d:'Confirm receipt, inspect, and put away at destination'}],inputs:['Transfer request form','Stock availability report'],outputs:['Transfer order','Updated stock in both locations','Transfer receipt'],appr:true,role:'Storekeeper',dur:'1-3 business days'};
-const UC6 = { id:'uc-6',name:'Direct Material PO',scenario:'Procure raw materials for production based on MRP requirements.',prereq:['Material requisition approved by production','Vendor selected and contracted'],steps:[{s:1,a:'Create PO from requisition',d:'Auto-populate line items from approved material req'},{s:2,a:'Verify pricing',d:'Check contract rates or request updated quotation'},{s:3,a:'Submit for approval',d:'Route based on amount thresholds'},{s:4,a:'Send PO to vendor',d:'Email or EDI transmission to supplier'},{s:5,a:'Record vendor acknowledgment',d:'Confirm acceptance and expected delivery date'}],inputs:['Material requisition','Vendor quote or contract','Delivery schedule'],outputs:['Purchase order (PDF)','Vendor acknowledgment','Expected delivery date'],appr:true,role:'Purchase Officer',dur:'1-2 business days'};
-const UC7 = { id:'uc-7',name:'Standard Sales Order',scenario:'Process a typical customer sales order from receipt through fulfillment.',prereq:['Customer account is active','Credit limit check passed','Price list is current'],steps:[{s:1,a:'Receive customer PO',d:'Enter customer purchase order details into system'},{s:2,a:'Check availability (ATP)',d:'Available-to-promise check against current inventory'},{s:3,a:'Confirm pricing',d:'Apply pricing rules, volume discounts, and promotions'},{s:4,a:'Approve order',d:'Manager approval if value exceeds 50K or special terms'},{s:5,a:'Create delivery schedule',d:'Plan shipment based on availability and customer request'},{s:6,a:'Generate invoice',d:'Bill customer upon goods issue or per agreed terms'}],inputs:['Customer purchase order','Price list','Credit check result'],outputs:['Sales order confirmation','Delivery note','Invoice','Packing list'],appr:true,role:'Sales Executive',dur:'1-3 business days'};
-const UC8 = { id:'uc-8',name:'New Hire Onboarding',scenario:'Complete the onboarding process for a newly hired employee across all systems.',prereq:['Hiring approval documented','Offer letter signed and accepted','Start date confirmed'],steps:[{s:1,a:'Create employee master record',d:'Enter personal information, job details, and reporting structure'},{s:2,a:'Assign organizational structure',d:'Set department, cost center, manager, and business unit'},{s:3,a:'Configure payroll',d:'Enter salary, bank account, tax withholding, and statutory details'},{s:4,a:'Set up benefits',d:'Configure health insurance, allowances, and leave entitlements'},{s:5,a:'Provision system access',d:'Create user accounts for ERP, email, and other systems'}],inputs:['Hiring documents','Signed offer letter','Employee information form','Bank details'],outputs:['Complete employee record','System access credentials','Payroll setup confirmation'],appr:true,role:'General Manager',dur:'3-5 business days'};
-const UC9 = { id:'uc-9',name:'Make-to-Order Production',scenario:'Manufacture products specifically to fulfill a confirmed customer sales order.',prereq:['Sales order confirmed by customer','BOM verified and current','Materials available or on order','Capacity confirmed'],steps:[{s:1,a:'Create production order',d:'Generate from sales order or manually for make-to-stock'},{s:2,a:'Reserve materials',d:'Allocate raw materials and components to production order'},{s:3,a:'Issue materials to floor',d:'Move reserved stock to production floor location'},{s:4,a:'Record labor and operations',d:'Track operator time and machine usage per operation'},{s:5,a:'Quality inspection',d:'QC checkpoint: dimensional checks and visual inspection'},{s:6,a:'Goods receipt to inventory',d:'Record finished goods production and update stock'}],inputs:['Sales order','Bill of materials','Material availability report','Routing sheet'],outputs:['Production order','Finished goods receipt','QC report','Labor time records'],appr:true,role:'General Manager',dur:'5-10 business days'};
 
 /* ═══════════════════════════════════════════════
    Module Data
    ═══════════════════════════════════════════════ */
-const MODULES = [
-  { id:'mod-1',name:'Financial Management',color:'#059669',desc:'Core financial operations including general ledger, accounts payable, accounts receivable, and financial reporting.',tx:[{id:'trx-1',code:'GL-001',name:'General Ledger Entry',desc:'Record and manage all financial journal entries across business units with automated validation and audit trail.',ucs:[UC1,UC2]},{id:'trx-2',code:'AP-001',name:'Accounts Payable Processing',desc:'Manage vendor invoices, payment processing, and reconciliation of supplier accounts.',ucs:[UC3]}]},
-  { id:'mod-2',name:'Inventory & Warehouse',color:'#3B82F6',desc:'Stock management, warehouse operations, inventory tracking, and cycle counting processes.',tx:[{id:'trx-3',code:'INV-001',name:'Goods Receipt',desc:'Record incoming inventory from vendors or production and update stock levels in real-time.',ucs:[UC4]},{id:'trx-4',code:'INV-002',name:'Stock Transfer',desc:'Transfer inventory between warehouses or bin locations with full traceability.',ucs:[UC5]}]},
-  { id:'mod-3',name:'Purchase & Procurement',color:'#F59E0B',desc:'Procurement workflows, vendor management, purchase orders, and strategic sourcing processes.',tx:[{id:'trx-5',code:'PO-001',name:'Purchase Order Creation',desc:'Create and manage purchase orders from requisition through vendor delivery.',ucs:[UC6]}]},
-  { id:'mod-4',name:'Sales & CRM',color:'#8B5CF6',desc:'Sales order processing, customer relationship management, quotations, invoicing, and collections.',tx:[{id:'trx-6',code:'SO-001',name:'Sales Order Processing',desc:'Process customer orders from initial quotation through to delivery and invoicing.',ucs:[UC7]}]},
-  { id:'mod-5',name:'HR & Payroll',color:'#EC4899',desc:'Human resources management, employee records, attendance tracking, payroll processing, and benefits administration.',tx:[{id:'trx-7',code:'HR-001',name:'Employee Onboarding',desc:'Process new employee setup from hire confirmation through system provisioning.',ucs:[UC8]}]},
-  { id:'mod-6',name:'Manufacturing',color:'#F3350C',desc:'Production planning, work orders, bill of materials management, quality control, and shop floor operations.',tx:[{id:'trx-8',code:'MFG-001',name:'Production Order',desc:'Create and manage manufacturing work orders from planning through completion and goods receipt.',ucs:[UC9]}]},
-];
+const MODULES: any[] = [];
 
 /* ═══════════════════════════════════════════════
    Roles Data
    ═══════════════════════════════════════════════ */
-const ROLES = [
-  { id:'r1',name:'Owner',dept:'Executive',resp:['Strategic oversight of ERP implementation','Final approval authority for policy changes','Budget allocation and resource decisions'],icon:Crown,mods:['All Modules']},
-  { id:'r2',name:'General Manager',dept:'Management',resp:['Day-to-day operations oversight','Cross-department coordination and escalation','Approval of high-value transactions and exceptions'],icon:Briefcase,mods:['Manufacturing','HR & Payroll','Purchase & Procurement']},
-  { id:'r3',name:'Finance Manager',dept:'Finance',resp:['Financial reporting and compliance oversight','Accounts payable and receivable management','Month-end and year-end closing procedures'],icon:BarChart3,mods:['Financial Management']},
-  { id:'r4',name:'Accountant',dept:'Finance',resp:['Daily journal entries and GL postings','Bank reconciliations','Tax compliance and statutory reporting'],icon:Calculator,mods:['Financial Management']},
-  { id:'r5',name:'Purchase Officer',dept:'Procurement',resp:['Vendor relationship management','Purchase order processing and follow-up','Price negotiation and contract administration'],icon:ShoppingCart,mods:['Purchase & Procurement']},
-  { id:'r6',name:'Storekeeper',dept:'Warehouse',resp:['Inventory accuracy and stock management','Goods receipt and goods issue processing','Cycle counting and stock reconciliation'],icon:Package,mods:['Inventory & Warehouse']},
-  { id:'r7',name:'Sales Executive',dept:'Sales',resp:['Sales order processing from quote to cash','Customer relationship and inquiry management','Sales reporting and pipeline tracking'],icon:TrendingUp,mods:['Sales & CRM']},
-];
+const ROLES: any[] = [];
 
 /* ═══════════════════════════════════════════════
    Approval Workflows Data
    ═══════════════════════════════════════════════ */
-const APPROVALS = [
-  { id:'a1',uc:'Monthly Closing Entries',tx:'GL Entry',lv:1,appr:'Finance Manager',sla:'24h',st:'Active'},{id:'a2',uc:'Journal Voucher Creation',tx:'GL Entry',lv:1,appr:'Finance Manager',sla:'12h',st:'Active'},
-  { id:'a3',uc:'Vendor Invoice Processing',tx:'AP Processing',lv:1,appr:'Finance Manager',sla:'24h',st:'Active'},{id:'a4',uc:'Vendor Invoice Processing',tx:'AP Processing',lv:2,appr:'General Manager',sla:'48h',st:'Active'},
-  { id:'a5',uc:'Inter-Warehouse Transfer',tx:'Stock Transfer',lv:1,appr:'Storekeeper',sla:'6h',st:'Active'},{id:'a6',uc:'Direct Material PO',tx:'PO Creation',lv:1,appr:'Purchase Officer',sla:'12h',st:'Active'},
-  { id:'a7',uc:'Direct Material PO',tx:'PO Creation',lv:2,appr:'General Manager',sla:'24h',st:'Active'},{id:'a8',uc:'Standard Sales Order',tx:'Sales Order',lv:1,appr:'Sales Executive',sla:'12h',st:'Active'},
-  { id:'a9',uc:'New Hire Onboarding',tx:'Employee Onboarding',lv:1,appr:'General Manager',sla:'48h',st:'Active'},{id:'a10',uc:'Make-to-Order Production',tx:'Production Order',lv:1,appr:'General Manager',sla:'24h',st:'Active'},
-  { id:'a11',uc:'Purchase Goods Receipt',tx:'Goods Receipt',lv:1,appr:'Storekeeper',sla:'4h',st:'Active'},{id:'a12',uc:'Standard Sales Order',tx:'Sales Order',lv:2,appr:'Finance Manager',sla:'24h',st:'Active'},
-];
+const APPROVALS: any[] = [];
 
 /* ═══════════════════════════════════════════════
    Table of Contents Items
@@ -164,7 +131,7 @@ export default function SharedManual() {
   /* ── Stats ── */
   const modCount = MODULES.length;
   const trxCount = MODULES.reduce((s, m) => s + m.tx.length, 0);
-  const ucCount = MODULES.reduce((s, m) => s + m.tx.reduce((ts, t) => ts + t.ucs.length, 0), 0);
+  const ucCount = MODULES.reduce((s, m) => s + m.tx.reduce((ts: any, t: any) => ts + t.ucs.length, 0), 0);
 
   /* ═══════ RENDER ═══════ */
   return (
@@ -471,7 +438,7 @@ export default function SharedManual() {
           </section>
 
           {/* Transactions */}
-          {mod.tx.map((trx) => (
+          {mod.tx.map((trx: any) => (
             <div
               key={trx.id}
               className="border-l-4 py-12 px-10 print:py-6"
@@ -504,7 +471,7 @@ export default function SharedManual() {
                 </motion.p>
 
                 {/* Use Case Documentation */}
-                {trx.ucs.map((uc) => (
+                {trx.ucs.map((uc: any) => (
                   <motion.div
                     key={uc.id}
                     variants={fadeInUp}
@@ -566,7 +533,7 @@ export default function SharedManual() {
                             Prerequisites
                           </p>
                           <ul className="space-y-1">
-                            {uc.prereq.map((p, pi) => (
+                            {uc.prereq.map((p: any, pi: number) => (
                               <li
                                 key={pi}
                                 className="text-[15px] text-dna-tundora flex items-start gap-2"
@@ -593,7 +560,7 @@ export default function SharedManual() {
                           Process Steps
                         </p>
                         <div className="space-y-2">
-                          {uc.steps.map((st) => (
+                          {uc.steps.map((st: any) => (
                             <div
                               key={st.s}
                               className="flex items-start gap-3 text-sm py-2 px-3 bg-[#FAFAFA] rounded-lg"
@@ -625,7 +592,7 @@ export default function SharedManual() {
                           Required Inputs
                         </p>
                         <ul className="space-y-1">
-                          {uc.inputs.map((inp, ii) => (
+                          {uc.inputs.map((inp: any, ii: number) => (
                             <li
                               key={ii}
                               className="text-[15px] text-dna-tundora flex items-start gap-2"
@@ -643,7 +610,7 @@ export default function SharedManual() {
                           Expected Outputs
                         </p>
                         <ul className="space-y-1">
-                          {uc.outputs.map((out, oi) => (
+                          {uc.outputs.map((out: any, oi: number) => (
                             <li
                               key={oi}
                               className="text-[15px] text-dna-tundora flex items-start gap-2"
@@ -881,7 +848,7 @@ export default function SharedManual() {
                       Responsibilities
                     </p>
                     <ul className="space-y-1.5 mb-4">
-                      {role.resp.map((r, ri) => (
+                      {role.resp.map((r: any, ri: number) => (
                         <li
                           key={ri}
                           className="text-sm text-dna-tundora flex items-start gap-2"
@@ -892,7 +859,7 @@ export default function SharedManual() {
                       ))}
                     </ul>
                     <div className="flex flex-wrap gap-1.5">
-                      {role.mods.map((m, mi) => (
+                      {role.mods.map((m: any, mi: number) => (
                         <Badge
                           key={mi}
                           variant="secondary"

@@ -60,167 +60,7 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
 };
 
-// ─── Sample Data ───
-const SAMPLE_PLAN_ITEMS: ProjectPlanItem[] = [
-  {
-    id: '1', manual_id: null, parent_id: null,
-    title: 'Discovery & Requirements', description: 'Initial workshops and requirement gathering',
-    item_type: 'phase', status: 'completed', priority: 'high',
-    assigned_to: 'Sarah Chen', due_date: '2025-01-15', completed_at: '2025-01-14',
-    sort_order: 1,
-    metadata: { client: 'Acme Corp', progress: 100, tags: ['Discovery'], start_date: '2025-01-01' },
-    created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-14T00:00:00Z',
-  },
-  {
-    id: '2', manual_id: null, parent_id: null,
-    title: 'System Configuration', description: 'Core system setup and module configuration',
-    item_type: 'milestone', status: 'completed', priority: 'high',
-    assigned_to: 'Mike Ross', due_date: '2025-02-01', completed_at: '2025-01-30',
-    sort_order: 2,
-    metadata: { client: 'Acme Corp', progress: 100, tags: ['Setup'], start_date: '2025-01-16' },
-    created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-30T00:00:00Z',
-  },
-  {
-    id: '3', manual_id: null, parent_id: null,
-    title: 'Data Migration', description: 'Legacy data migration and validation',
-    item_type: 'milestone', status: 'in_progress', priority: 'high',
-    assigned_to: 'David Park', due_date: '2025-02-15', completed_at: null,
-    sort_order: 3,
-    metadata: { client: 'Acme Corp', progress: 65, tags: ['Migration'], start_date: '2025-02-01' },
-    created_at: '2025-01-01T00:00:00Z', updated_at: '2025-02-10T00:00:00Z',
-  },
-  {
-    id: '4', manual_id: null, parent_id: null,
-    title: 'User Acceptance Testing', description: 'UAT with business stakeholders',
-    item_type: 'milestone', status: 'in_progress', priority: 'medium',
-    assigned_to: 'Sarah Chen', due_date: '2025-03-01', completed_at: null,
-    sort_order: 4,
-    metadata: { client: 'Acme Corp', progress: 30, tags: ['Testing'], start_date: '2025-02-15' },
-    created_at: '2025-01-01T00:00:00Z', updated_at: '2025-02-12T00:00:00Z',
-  },
-  {
-    id: '5', manual_id: null, parent_id: null,
-    title: 'Go-Live', description: 'Production deployment and go-live support',
-    item_type: 'milestone', status: 'upcoming', priority: 'high',
-    assigned_to: 'Mike Ross', due_date: '2025-03-15', completed_at: null,
-    sort_order: 5,
-    metadata: { client: 'Acme Corp', progress: 0, tags: ['Launch'], start_date: '2025-03-01' },
-    created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-01T00:00:00Z',
-  },
-  // ─── Global Industries ───
-  {
-    id: '6', manual_id: null, parent_id: null,
-    title: 'Discovery & Requirements', description: 'Requirements gathering for GI',
-    item_type: 'phase', status: 'completed', priority: 'high',
-    assigned_to: 'Sarah Chen', due_date: '2024-12-20', completed_at: '2024-12-18',
-    sort_order: 1,
-    metadata: { client: 'Global Industries', progress: 100, tags: ['Discovery'], start_date: '2024-12-01' },
-    created_at: '2024-12-01T00:00:00Z', updated_at: '2024-12-18T00:00:00Z',
-  },
-  {
-    id: '7', manual_id: null, parent_id: null,
-    title: 'System Configuration', description: 'Multi-entity setup for GI',
-    item_type: 'milestone', status: 'completed', priority: 'high',
-    assigned_to: 'David Park', due_date: '2025-01-20', completed_at: '2025-01-18',
-    sort_order: 2,
-    metadata: { client: 'Global Industries', progress: 100, tags: ['Setup'], start_date: '2024-12-21' },
-    created_at: '2024-12-01T00:00:00Z', updated_at: '2025-01-18T00:00:00Z',
-  },
-  {
-    id: '8', manual_id: null, parent_id: null,
-    title: 'Custom Workflow Development', description: '3-tier PO approval workflow',
-    item_type: 'milestone', status: 'in_progress', priority: 'critical',
-    assigned_to: 'Mike Ross', due_date: '2025-02-20', completed_at: null,
-    sort_order: 3,
-    metadata: { client: 'Global Industries', progress: 45, tags: ['Development'], start_date: '2025-01-21' },
-    created_at: '2024-12-01T00:00:00Z', updated_at: '2025-02-08T00:00:00Z',
-  },
-  {
-    id: '9', manual_id: null, parent_id: null,
-    title: 'Training & Handover', description: 'End-user training sessions',
-    item_type: 'milestone', status: 'upcoming', priority: 'medium',
-    assigned_to: 'Sarah Chen', due_date: '2025-03-10', completed_at: null,
-    sort_order: 4,
-    metadata: { client: 'Global Industries', progress: 0, tags: ['Training'], start_date: '2025-02-21' },
-    created_at: '2024-12-01T00:00:00Z', updated_at: '2024-12-01T00:00:00Z',
-  },
-  // ─── FinanceFirst Ltd ───
-  {
-    id: '10', manual_id: null, parent_id: null,
-    title: 'Discovery & Requirements', description: 'FinanceFirst discovery phase',
-    item_type: 'phase', status: 'completed', priority: 'high',
-    assigned_to: 'David Park', due_date: '2025-01-10', completed_at: '2025-01-08',
-    sort_order: 1,
-    metadata: { client: 'FinanceFirst Ltd', progress: 100, tags: ['Discovery'], start_date: '2024-12-15' },
-    created_at: '2024-12-15T00:00:00Z', updated_at: '2025-01-08T00:00:00Z',
-  },
-  {
-    id: '11', manual_id: null, parent_id: null,
-    title: 'System Configuration', description: 'FFL system setup and chart of accounts',
-    item_type: 'milestone', status: 'in_progress', priority: 'high',
-    assigned_to: 'Sarah Chen', due_date: '2025-02-05', completed_at: null,
-    sort_order: 2,
-    metadata: { client: 'FinanceFirst Ltd', progress: 80, tags: ['Setup'], start_date: '2025-01-11' },
-    created_at: '2024-12-15T00:00:00Z', updated_at: '2025-02-01T00:00:00Z',
-  },
-  {
-    id: '12', manual_id: null, parent_id: null,
-    title: 'Integration Testing', description: 'Bank feed and API integration testing',
-    item_type: 'milestone', status: 'upcoming', priority: 'high',
-    assigned_to: 'Mike Ross', due_date: '2025-02-25', completed_at: null,
-    sort_order: 3,
-    metadata: { client: 'FinanceFirst Ltd', progress: 10, tags: ['Integration'], start_date: '2025-02-05' },
-    created_at: '2024-12-15T00:00:00Z', updated_at: '2025-02-01T00:00:00Z',
-  },
-  // ─── MultiCorp Inc ───
-  {
-    id: '13', manual_id: null, parent_id: null,
-    title: 'Discovery & Requirements', description: 'MultiCorp discovery phase',
-    item_type: 'phase', status: 'completed', priority: 'high',
-    assigned_to: 'Mike Ross', due_date: '2025-01-05', completed_at: '2025-01-03',
-    sort_order: 1,
-    metadata: { client: 'MultiCorp Inc', progress: 100, tags: ['Discovery'], start_date: '2024-12-10' },
-    created_at: '2024-12-10T00:00:00Z', updated_at: '2025-01-03T00:00:00Z',
-  },
-  {
-    id: '14', manual_id: null, parent_id: null,
-    title: 'Multi-Entity Configuration', description: 'Entity structure and IC setup',
-    item_type: 'milestone', status: 'at_risk', priority: 'critical',
-    assigned_to: 'David Park', due_date: '2025-02-01', completed_at: null,
-    sort_order: 2,
-    metadata: { client: 'MultiCorp Inc', progress: 50, tags: ['Configuration'], start_date: '2025-01-06' },
-    created_at: '2024-12-10T00:00:00Z', updated_at: '2025-02-01T00:00:00Z',
-  },
-  {
-    id: '15', manual_id: null, parent_id: null,
-    title: 'Reporting Setup', description: 'Consolidated reporting configuration',
-    item_type: 'milestone', status: 'upcoming', priority: 'medium',
-    assigned_to: 'Sarah Chen', due_date: '2025-02-28', completed_at: null,
-    sort_order: 3,
-    metadata: { client: 'MultiCorp Inc', progress: 0, tags: ['Reporting'], start_date: '2025-02-02' },
-    created_at: '2024-12-10T00:00:00Z', updated_at: '2024-12-10T00:00:00Z',
-  },
-  // ─── Summit Group ───
-  {
-    id: '16', manual_id: null, parent_id: null,
-    title: 'Discovery & Requirements', description: 'Summit Group initial phase',
-    item_type: 'phase', status: 'in_progress', priority: 'high',
-    assigned_to: 'Sarah Chen', due_date: '2025-02-20', completed_at: null,
-    sort_order: 1,
-    metadata: { client: 'Summit Group', progress: 70, tags: ['Discovery'], start_date: '2025-01-20' },
-    created_at: '2025-01-20T00:00:00Z', updated_at: '2025-02-10T00:00:00Z',
-  },
-  {
-    id: '17', manual_id: null, parent_id: null,
-    title: 'System Configuration', description: 'Summit system configuration',
-    item_type: 'milestone', status: 'upcoming', priority: 'high',
-    assigned_to: 'Mike Ross', due_date: '2025-03-15', completed_at: null,
-    sort_order: 2,
-    metadata: { client: 'Summit Group', progress: 0, tags: ['Setup'], start_date: '2025-02-21' },
-    created_at: '2025-01-20T00:00:00Z', updated_at: '2025-01-20T00:00:00Z',
-  },
-];
-
+// ─── Empty Data ───
 // ─── Helpers ───
 const statusColor = (s: string) => {
   switch (s) {
@@ -294,14 +134,8 @@ export default function ProjectTracker() {
     priority: 'medium',
     item_type: 'milestone',
   });
-
-  // Load data
   useEffect(() => {
-    if (dbPlan && dbPlan.length > 0) {
-      setPlanItems(dbPlan as ProjectPlanItem[]);
-    } else {
-      setPlanItems(SAMPLE_PLAN_ITEMS);
-    }
+    setPlanItems((dbPlan || []) as ProjectPlanItem[]);
   }, [dbPlan]);
 
   // ─── Derived State ───
@@ -387,11 +221,11 @@ export default function ProjectTracker() {
     };
     try {
       const result = await insert(itemData);
-      if (!result) {
-        setPlanItems(prev => [...prev, { ...itemData, id: `mock-${Date.now()}`, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }]);
+      if (result) {
+        setPlanItems(prev => [...prev, result as ProjectPlanItem]);
       }
-    } catch {
-      setPlanItems(prev => [...prev, { ...itemData, id: `mock-${Date.now()}`, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }]);
+    } catch (error) {
+      console.error('Failed to create milestone', error);
     }
     setModalOpen(false);
     setNewMilestone({ status: 'upcoming', priority: 'medium', item_type: 'milestone' });

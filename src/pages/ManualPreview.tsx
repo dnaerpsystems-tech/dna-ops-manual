@@ -64,7 +64,7 @@ const UC: Record<string, UseCase> = {
 /* ═══════════════════════════════════════════════════════════
    Modules, Roles, Approvals
    ═══════════════════════════════════════════════════════════ */
-const CLIENT = { name: 'Acme Corp', industry: 'Manufacturing', contact: 'John Anderson', version: '2.1', effectiveDate: 'Dec 15, 2024', preparedBy: 'Solution ERP Consulting', description: 'Acme Corp is a leading manufacturer of industrial components with operations spanning 3 facilities. This operational manual defines the standardized processes for their DNA ERP implementation across financial, inventory, procurement, sales, HR, and manufacturing modules.' };
+const CLIENT = { name: 'No Client Selected', industry: '', contact: '', version: '', effectiveDate: '', preparedBy: 'Solution ERP Consulting', description: 'No manual data is available yet.' };
 
 const MODULES = [
   { id:'mod-1',name:'Financial Management',color:'#059669',desc:'Core financial operations including general ledger, accounts payable, accounts receivable, and financial reporting.',tx:[{id:'trx-1',code:'GL-001',name:'General Ledger Entry',desc:'Record and manage all financial journal entries across business units.',ucs:[UC.uc1,UC.uc2]},{id:'trx-2',code:'AP-001',name:'Accounts Payable Processing',desc:'Manage vendor invoices, payments, and reconciliations.',ucs:[UC.uc3]}]},
@@ -184,12 +184,12 @@ export default function ManualPreview() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold text-black">
-              Acme Corp — Operation Manual
+              {CLIENT.name} — Operation Manual
             </h1>
             <div className="flex items-center gap-4 mt-2 text-sm text-dna-tundora flex-wrap">
               <span className="flex items-center gap-1.5">
                 <Building2 className="w-3.5 h-3.5" />
-                Acme Corp
+                {CLIENT.name}
               </span>
               <span className="flex items-center gap-1.5">
                 <Briefcase className="w-3.5 h-3.5" />

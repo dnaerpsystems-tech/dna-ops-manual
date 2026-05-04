@@ -60,74 +60,7 @@ const rowVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease } },
 };
 
-// ─── Sample Data ───
-const SAMPLE_ISSUES: BugIssue[] = [
-  {
-    id: '1', title: 'Journal Entry approval emails not being sent',
-    description: 'When a journal entry is submitted for approval, the notification email is not delivered to the assigned approver. This appears to affect only GL module transactions.',
-    type: 'bug', priority: 'critical', status: 'open',
-    assignee_id: 'Sarah Chen', manual_id: null,
-    metadata: { client: 'Acme Corp', module: 'General Ledger', transaction: 'Journal Entry Posting' },
-    created_by: 'John Doe', created_at: '2025-01-15T10:30:00Z', updated_at: '2025-01-20T14:22:00Z', resolved_at: null,
-  },
-  {
-    id: '2', title: 'Add custom approval workflow for Purchase Orders',
-    description: 'Client requests the ability to configure a 3-tier approval hierarchy for purchase orders above $10,000.',
-    type: 'feature', priority: 'high', status: 'in_progress',
-    assignee_id: 'Mike Ross', manual_id: null,
-    metadata: { client: 'Global Industries', module: 'Procurement', transaction: 'Purchase Order Approval' },
-    created_by: 'Jane Smith', created_at: '2025-01-10T09:15:00Z', updated_at: '2025-01-19T16:45:00Z', resolved_at: null,
-  },
-  {
-    id: '3', title: 'Update Bank Reconciliation matching rules',
-    description: 'Current auto-matching rules are too strict and causing valid matches to be missed. Client requests a tolerance threshold configuration.',
-    type: 'change_request', priority: 'medium', status: 'in_review',
-    assignee_id: 'Sarah Chen', manual_id: null,
-    metadata: { client: 'FinanceFirst Ltd', module: 'Cash Management', transaction: 'Bank Reconciliation' },
-    created_by: 'Alex Wong', created_at: '2025-01-08T11:00:00Z', updated_at: '2025-01-18T09:30:00Z', resolved_at: null,
-  },
-  {
-    id: '4', title: 'Intercompany transfer rounding error',
-    description: 'Rounding differences of 0.01 are appearing in intercompany transfers when multiple currencies are involved.',
-    type: 'bug', priority: 'high', status: 'open',
-    assignee_id: 'David Park', manual_id: null,
-    metadata: { client: 'MultiCorp Inc', module: 'Intercompany', transaction: 'IC Transfer' },
-    created_by: 'Lisa Kim', created_at: '2025-01-12T14:20:00Z', updated_at: '2025-01-17T11:10:00Z', resolved_at: null,
-  },
-  {
-    id: '5', title: 'Monthly close checklist dashboard widget',
-    description: 'Request for a visual dashboard showing monthly close task completion status with progress indicators.',
-    type: 'feature', priority: 'low', status: 'resolved',
-    assignee_id: 'Mike Ross', manual_id: null,
-    metadata: { client: 'Acme Corp', module: 'Financial Reporting', transaction: 'Month-End Close' },
-    created_by: 'Tom Baker', created_at: '2024-12-20T08:45:00Z', updated_at: '2025-01-15T13:00:00Z', resolved_at: '2025-01-15T13:00:00Z',
-  },
-  {
-    id: '6', title: 'Vendor onboarding form missing tax fields',
-    description: 'The vendor master data form does not include VAT registration number and W-9 fields which are required for compliance.',
-    type: 'change_request', priority: 'medium', status: 'in_progress',
-    assignee_id: 'Sarah Chen', manual_id: null,
-    metadata: { client: 'Global Industries', module: 'Accounts Payable', transaction: 'Vendor Onboarding' },
-    created_by: 'Rachel Green', created_at: '2025-01-14T10:00:00Z', updated_at: '2025-01-16T15:20:00Z', resolved_at: null,
-  },
-  {
-    id: '7', title: 'API timeout on large invoice batch uploads',
-    description: 'When uploading batches of more than 500 invoices, the API times out after 30 seconds. Needs chunked processing.',
-    type: 'bug', priority: 'high', status: 'open',
-    assignee_id: 'David Park', manual_id: null,
-    metadata: { client: 'FinanceFirst Ltd', module: 'Accounts Payable', transaction: 'Invoice Upload' },
-    created_by: 'Chris Lee', created_at: '2025-01-18T16:30:00Z', updated_at: '2025-01-20T08:15:00Z', resolved_at: null,
-  },
-  {
-    id: '8', title: 'Role-based dashboard customization',
-    description: 'Different user roles should see different dashboard layouts. CFO needs summary view, accountants need detail views.',
-    type: 'feature', priority: 'medium', status: 'open',
-    assignee_id: 'Mike Ross', manual_id: null,
-    metadata: { client: 'MultiCorp Inc', module: 'System Core', transaction: 'User Management' },
-    created_by: 'Nina Patel', created_at: '2025-01-11T09:00:00Z', updated_at: '2025-01-19T10:45:00Z', resolved_at: null,
-  },
-];
-
+// ─── Empty Data ───
 // ─── Helpers ───
 const typeLabel = (t: string) =>
   t === 'bug' ? 'Bug' :
@@ -200,12 +133,7 @@ interface ActivityItem {
   timestamp: string;
 }
 
-const MOCK_ACTIVITIES: ActivityItem[] = [
-  { id: '1', user: 'Sarah Chen', action: 'changed status to In Progress', timestamp: '2025-01-19T14:30:00Z' },
-  { id: '2', user: 'John Doe', action: 'added a comment', timestamp: '2025-01-18T10:15:00Z' },
-  { id: '3', user: 'Mike Ross', action: 'assigned to Sarah Chen', timestamp: '2025-01-17T09:00:00Z' },
-  { id: '4', user: 'System', action: 'issue created', timestamp: '2025-01-15T10:30:00Z' },
-];
+const ACTIVITIES: ActivityItem[] = [];
 
 export default function IssuesTracker() {
   const { data: dbIssues, isLoading: issuesLoading, insert, update } = useIssues();
@@ -228,14 +156,8 @@ export default function IssuesTracker() {
     status: 'open',
     description: '',
   });
-
-  // Load data from DB or use sample
   useEffect(() => {
-    if (dbIssues && dbIssues.length > 0) {
-      setIssues(dbIssues as BugIssue[]);
-    } else {
-      setIssues(SAMPLE_ISSUES);
-    }
+    setIssues((dbIssues || []) as BugIssue[]);
   }, [dbIssues]);
 
   // ─── Derived State ───
@@ -266,6 +188,10 @@ export default function IssuesTracker() {
     return Array.from(new Set([...fromIssues, ...fromClients])).sort();
   }, [issues, clientsData]);
 
+  const assigneeOptions = useMemo(() => {
+    return Array.from(new Set(issues.map(i => i.assignee_id).filter(Boolean))) as string[];
+  }, [issues]);
+
   // ─── Handlers ───
   const openDrawer = (issue: BugIssue) => {
     setSelectedIssue(issue);
@@ -290,23 +216,9 @@ export default function IssuesTracker() {
       const result = await insert(issueData);
       if (result) {
         setIssues(prev => [result as BugIssue, ...prev]);
-      } else {
-        const mockIssue: BugIssue = {
-          ...issueData,
-          id: `mock-${Date.now()}`,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        };
-        setIssues(prev => [mockIssue, ...prev]);
       }
-    } catch {
-      const mockIssue: BugIssue = {
-        ...issueData,
-        id: `mock-${Date.now()}`,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-      setIssues(prev => [mockIssue, ...prev]);
+    } catch (error) {
+      console.error('Failed to create issue', error);
     }
     setModalOpen(false);
     setNewIssue({ type: 'bug', priority: 'medium', status: 'open', description: '' });
@@ -664,7 +576,7 @@ export default function IssuesTracker() {
                 <div>
                   <h3 className="text-[13px] font-semibold uppercase text-dna-tundora tracking-wide mb-3">Activity</h3>
                   <div className="space-y-3">
-                    {MOCK_ACTIVITIES.map((activity, idx) => (
+                    {ACTIVITIES.map((activity, idx) => (
                       <div key={activity.id} className="flex items-start gap-3">
                         <div className="relative mt-0.5">
                           <Avatar className={`size-7 ${getAssigneeBg(activity.user)}`}>
@@ -672,7 +584,7 @@ export default function IssuesTracker() {
                               {getAssigneeInitials(activity.user)}
                             </AvatarFallback>
                           </Avatar>
-                          {idx < MOCK_ACTIVITIES.length - 1 && (
+                          {idx < ACTIVITIES.length - 1 && (
                             <div className="absolute top-8 left-1/2 -translate-x-1/2 w-px h-5 bg-dna-mercury" />
                           )}
                         </div>
@@ -796,9 +708,11 @@ export default function IssuesTracker() {
                     <SelectValue placeholder="Select..." />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Sarah Chen">Sarah Chen</SelectItem>
-                    <SelectItem value="Mike Ross">Mike Ross</SelectItem>
-                    <SelectItem value="David Park">David Park</SelectItem>
+                    {assigneeOptions.length === 0 ? (
+                      <SelectItem value="unassigned" disabled>No assignees</SelectItem>
+                    ) : assigneeOptions.map(name => (
+                      <SelectItem key={name} value={name}>{name}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
