@@ -278,7 +278,7 @@ interface ClientGroup {
 }
 
 export default function ProjectTracker() {
-  const { data: dbPlan,  insert, update } = useProjectPlan();
+  const { data: dbPlan, insert } = useProjectPlan();
   const { data: clientsData } = useClients();
 
   const [planItems, setPlanItems] = useState<ProjectPlanItem[]>([]);
