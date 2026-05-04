@@ -3,7 +3,7 @@
 > **Document Type:** Living Project Plan
 > **Project:** DNA Client Operations Manual App
 > **Product:** DNA ERP by Solution ERP
-> **Version:** 2.0.2
+> **Version:** 2.0.3
 > **Last Updated:** 2026-05-04
 > **Status:** Stage 3 — Production Deployed, Vercel & GitHub Live
 > **Owner:** Solution ERP Development Team (Abdullah Khadim)
@@ -396,6 +396,7 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Date | Version | Author | Description |
 |------|---------|--------|-------------|
+| 2026-05-04 | 2.0.3 | Codex | **Brand Guidelines Source Confirmed** - Set `https://same-jlt3a7nn4lo-latest.netlify.app/` as the authoritative source for all DNA branding, visual design, UI styling, typography, color, imagery, iconography, accessibility, and motion decisions. |
 | 2026-05-04 | 2.0.2 | Codex | **Local Development Baseline Established** - Cloned the GitHub project locally, installed dependencies, generated `package-lock.json`, verified production build, started Vite dev server at `http://127.0.0.1:5173/`, and recorded current lint backlog. |
 | 2026-05-04 | 2.0.1 | Codex | **Supabase Management API Token Updated** - Replaced the stored Management API token after project owner provided a fresh token for future authorized Supabase administrative operations. |
 | 2026-05-04 | 2.0.0 | System | **PRODUCTION DEPLOYED** — GitHub repository created, all 95 files pushed, Vercel deployment successful with live Supabase connection. App is fully operational. |
@@ -570,6 +571,14 @@ All 19 tables have RLS enabled with 81 policies:
 **Decision:** Follow a "Clean Enterprise" aesthetic — professional, minimal, content-focused.
 
 **Rationale:** The app is a business tool used by professionals. The design should feel premium but not distracting. Content (the operational manuals) is the hero.
+
+### 14.1.1 Brand Guidelines Source of Truth
+
+**Decision:** All design elements, visual styling, and branded UI decisions must be based on the DNA Brand Guidelines located at `https://same-jlt3a7nn4lo-latest.netlify.app/`.
+
+**Scope:** This source governs logo usage, color palette, typography, chart styling, imagery, photography, patterns, voice, applications, iconography, illustration, grid system, accessibility, motion, co-branding, and all future design updates.
+
+**Implementation Rule:** Before changing any UI, visual asset, layout pattern, chart, icon, typography, color, motion, or branded content, review and apply the relevant guidance from the branding file. The Project Plan should be updated whenever a design decision depends on or extends these brand rules.
 
 ### 14.2 Color Application (DNA Brand)
 
