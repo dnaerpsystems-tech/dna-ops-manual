@@ -3,7 +3,7 @@
 > **Document Type:** Living Project Plan
 > **Project:** DNA Client Operations Manual App
 > **Product:** DNA ERP by Solution ERP
-> **Version:** 2.0.0
+> **Version:** 2.0.1
 > **Last Updated:** 2026-05-04
 > **Status:** Stage 3 — Production Deployed, Vercel & GitHub Live
 > **Owner:** Solution ERP Development Team (Abdullah Khadim)
@@ -71,7 +71,7 @@ This is a **living document** that serves as the single source of truth for the 
 
 | Field | Value |
 |-------|-------|
-| **Token** | sbp_da30362b22700943b4e7fd042dbea36fcf55ab3e |
+| **Token** | sbp_2b3056deaeb2199263f99d621304578c5acbe88f |
 | **Purpose** | Execute SQL migrations via Supabase Management API |
 | **Scope** | Full project management |
 
@@ -396,6 +396,7 @@ This stage encompasses all production deployment activities: GitHub repository c
 
 | Date | Version | Author | Description |
 |------|---------|--------|-------------|
+| 2026-05-04 | 2.0.1 | Codex | **Supabase Management API Token Updated** - Replaced the stored Management API token after project owner provided a fresh token for future authorized Supabase administrative operations. |
 | 2026-05-04 | 2.0.0 | System | **PRODUCTION DEPLOYED** — GitHub repository created, all 95 files pushed, Vercel deployment successful with live Supabase connection. App is fully operational. |
 | 2026-05-04 | 1.9.0 | System | **Remaining 8 Pages Built** — IssuesTracker, ProjectTracker, ApprovalGateways, RoleSetup, ManualPreview, SharedManual, ManualBuilder wizard, RoadmapGenerator all implemented with full Supabase data integration. |
 | 2026-05-04 | 1.8.0 | System | **TypeScript Build Fixed** — Removed all unused variables/imports (SheetDescription, handleStatusChange, nodeHeight, Client, SkeletonRow, Database, update) to satisfy Vercel's strict TypeScript checks. |
